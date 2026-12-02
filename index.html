@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#050811" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="referrer" content="no-referrer" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#050811">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="referrer" content="no-referrer">
   <title>IOCL Daily Sale Register — M/S Chandra Pratima Petroleum</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --iocl-orange: #F37021;
@@ -41,9 +41,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* =========================================================================
-       LIQUID FLUID ANIMATED BACKGROUND CANVAS
-       ========================================================================= */
     .liquid-backdrop {
       position: fixed;
       inset: 0;
@@ -110,9 +107,6 @@
       100% { transform: translate3d(-34px, 38px, 0) scale(0.95) rotate(-6deg); }
     }
 
-    /* =========================================================================
-       LIQUID TRANSPARENT FROSTED GLASS SURFACES
-       ========================================================================= */
     .glass-surface {
       position: relative;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.032) 100%);
@@ -143,13 +137,8 @@
       transition: opacity 0.35s ease;
     }
 
-    .glass-surface:hover::before {
-      opacity: 1;
-    }
-
-    .glass-surface:hover {
-      border-color: rgba(255, 255, 255, 0.26);
-    }
+    .glass-surface:hover::before { opacity: 1; }
+    .glass-surface:hover { border-color: rgba(255, 255, 255, 0.26); }
 
     .glass-toolbar-strip {
       background: rgba(5, 10, 24, 0.52);
@@ -168,9 +157,6 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
-    /* =========================================================================
-       FROSTED INPUTS & ACTION BUTTONS
-       ========================================================================= */
     .glass-field {
       background: rgba(6, 11, 25, 0.58);
       border: 1px solid rgba(255, 255, 255, 0.17);
@@ -203,9 +189,7 @@
       -webkit-appearance: none;
       margin: 0;
     }
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
+    input[type="number"] { -moz-appearance: textfield; }
 
     select.glass-field option {
       background-color: #0b132b;
@@ -223,10 +207,15 @@
       transition: all 0.2s ease;
     }
 
-    .btn-frosted:hover {
+    .btn-frosted:hover:not(:disabled) {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.09));
       transform: translateY(-1px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-frosted:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     .btn-saffron {
@@ -239,7 +228,7 @@
       transition: all 0.2s ease;
     }
 
-    .btn-saffron:hover {
+    .btn-saffron:hover:not(:disabled) {
       filter: brightness(1.08);
       transform: translateY(-1px);
       box-shadow: 0 12px 28px rgba(243, 112, 33, 0.5);
@@ -254,25 +243,9 @@
       transition: all 0.2s ease;
     }
 
-    .btn-emerald:hover {
+    .btn-emerald:hover:not(:disabled) {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.44), rgba(5, 150, 105, 0.26));
       color: #FFFFFF;
-    }
-
-    .btn-google {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.9));
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 12px;
-      color: #0F172A;
-      font-weight: 700;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-      transition: all 0.2s ease;
-    }
-
-    .btn-google:hover {
-      background: #FFFFFF;
-      transform: translateY(-1px);
-      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.35);
     }
 
     .btn-row-del {
@@ -300,9 +273,6 @@
       border-radius: 14px;
     }
 
-    /* =========================================================================
-       LIQUID TRANSPARENT GLASS A4 PDF PREVIEW & ZERO-GAP PRINT SHEET
-       ========================================================================= */
     #a4-preview-root {
       flex-direction: column;
       align-items: center;
@@ -321,19 +291,11 @@
       display: flex;
       flex-direction: column;
       padding: 5.5mm 6.5mm;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.80) 0%,
-        rgba(241, 247, 255, 0.70) 48%,
-        rgba(255, 247, 240, 0.78) 100%
-      );
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.80) 0%, rgba(241, 247, 255, 0.70) 48%, rgba(255, 247, 240, 0.78) 100%);
       backdrop-filter: blur(28px) saturate(190%);
       -webkit-backdrop-filter: blur(28px) saturate(190%);
       border: 1.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow:
-        0 32px 85px rgba(0, 0, 0, 0.65),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-        inset 0 -1.5px 0 rgba(10, 61, 145, 0.24);
+      box-shadow: 0 32px 85px rgba(0, 0, 0, 0.65), inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1.5px 0 rgba(10, 61, 145, 0.24);
     }
 
     .a4-glass-aura {
@@ -357,12 +319,7 @@
       width: 140%;
       height: 65%;
       transform: rotate(-14deg);
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.65) 0%,
-        rgba(255, 255, 255, 0.14) 60%,
-        transparent 100%
-      );
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 60%, transparent 100%);
     }
 
     .a4-outer-border {
@@ -404,12 +361,7 @@
     .a4-masthead {
       position: relative;
       z-index: 1;
-      background: linear-gradient(
-        105deg,
-        rgba(7, 43, 102, 0.92) 0%,
-        rgba(10, 61, 145, 0.88) 62%,
-        rgba(18, 86, 196, 0.86) 100%
-      );
+      background: linear-gradient(105deg, rgba(7, 43, 102, 0.92) 0%, rgba(10, 61, 145, 0.88) 62%, rgba(18, 86, 196, 0.86) 100%);
       backdrop-filter: blur(14px);
       color: #ffffff;
       padding: 6.5px 10px;
@@ -441,9 +393,7 @@
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15));
     }
 
-    .a4-kpi-box:last-child {
-      border-right: none;
-    }
+    .a4-kpi-box:last-child { border-right: none; }
 
     .a4-ledger-stack {
       position: relative;
@@ -461,9 +411,7 @@
       min-height: 0;
     }
 
-    .a4-tier-flex {
-      flex: 1;
-    }
+    .a4-tier-flex { flex: 1; }
 
     .a4-grid-asymmetric {
       display: grid;
@@ -486,17 +434,10 @@
       background: rgba(255, 255, 255, 0.28);
     }
 
-    .a4-pane-divider {
-      border-right: 1.5px solid rgba(10, 61, 145, 0.35);
-    }
+    .a4-pane-divider { border-right: 1.5px solid rgba(10, 61, 145, 0.35); }
 
     .a4-pane-title {
-      background: linear-gradient(
-        90deg,
-        rgba(10, 61, 145, 0.16) 0%,
-        rgba(56, 189, 248, 0.08) 65%,
-        rgba(255, 255, 255, 0.45) 100%
-      );
+      background: linear-gradient(90deg, rgba(10, 61, 145, 0.16) 0%, rgba(56, 189, 248, 0.08) 65%, rgba(255, 255, 255, 0.45) 100%);
       border-bottom: 1px solid rgba(10, 61, 145, 0.28);
       border-left: 3.5px solid #0A3D91;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
@@ -513,23 +454,13 @@
     }
 
     .a4-pane-title.saffron {
-      background: linear-gradient(
-        90deg,
-        rgba(243, 112, 33, 0.18) 0%,
-        rgba(251, 146, 60, 0.08) 65%,
-        rgba(255, 255, 255, 0.45) 100%
-      );
+      background: linear-gradient(90deg, rgba(243, 112, 33, 0.18) 0%, rgba(251, 146, 60, 0.08) 65%, rgba(255, 255, 255, 0.45) 100%);
       border-left-color: #F37021;
       color: #8A3300;
     }
 
     .a4-pane-title.emerald {
-      background: linear-gradient(
-        90deg,
-        rgba(16, 185, 129, 0.18) 0%,
-        rgba(52, 211, 153, 0.08) 65%,
-        rgba(255, 255, 255, 0.45) 100%
-      );
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(52, 211, 153, 0.08) 65%, rgba(255, 255, 255, 0.45) 100%);
       border-left-color: #0D9488;
       color: #064E3B;
     }
@@ -575,9 +506,7 @@
       background: rgba(255, 255, 255, 0.22);
     }
 
-    .a4-ledger-tbl tbody tr:nth-child(even) td {
-      background: rgba(241, 247, 255, 0.44);
-    }
+    .a4-ledger-tbl tbody tr:nth-child(even) td { background: rgba(241, 247, 255, 0.44); }
 
     .a4-ledger-tbl tr.subtotal-line td {
       background: rgba(226, 238, 255, 0.58);
@@ -598,11 +527,7 @@
     }
 
     .a4-cl-strip {
-      background: linear-gradient(
-        90deg,
-        rgba(219, 234, 254, 0.72) 0%,
-        rgba(255, 237, 213, 0.72) 100%
-      );
+      background: linear-gradient(90deg, rgba(219, 234, 254, 0.72) 0%, rgba(255, 237, 213, 0.72) 100%);
       backdrop-filter: blur(8px);
       border-top: 1.2px solid rgba(10, 61, 145, 0.45);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -617,11 +542,7 @@
     }
 
     .a4-cl-strip.saffron {
-      background: linear-gradient(
-        90deg,
-        rgba(255, 237, 213, 0.78) 0%,
-        rgba(254, 215, 170, 0.65) 100%
-      );
+      background: linear-gradient(90deg, rgba(255, 237, 213, 0.78) 0%, rgba(254, 215, 170, 0.65) 100%);
       border-top: 1.2px solid #F37021;
       color: #7C2D12;
     }
@@ -632,22 +553,11 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .a4-glass-sheet.compact-density .a4-ledger-tbl {
-      font-size: 6.8pt;
-    }
+    .a4-glass-sheet.compact-density .a4-ledger-tbl { font-size: 6.8pt; }
     .a4-glass-sheet.compact-density .a4-ledger-tbl td,
-    .a4-glass-sheet.compact-density .a4-ledger-tbl th {
-      padding: 1.6px 5px;
-      line-height: 1.15;
-    }
-    .a4-glass-sheet.compact-density .a4-pane-title {
-      padding: 2.2px 6px;
-      font-size: 6.8pt;
-    }
-    .a4-glass-sheet.compact-density .a4-cl-strip {
-      padding: 2.5px 5px;
-      font-size: 7pt;
-    }
+    .a4-glass-sheet.compact-density .a4-ledger-tbl th { padding: 1.6px 5px; line-height: 1.15; }
+    .a4-glass-sheet.compact-density .a4-pane-title { padding: 2.2px 6px; font-size: 6.8pt; }
+    .a4-glass-sheet.compact-density .a4-cl-strip { padding: 2.5px 5px; font-size: 7pt; }
 
     .a4-signatures {
       position: relative;
@@ -669,9 +579,7 @@
       justify-content: flex-end;
     }
 
-    .a4-sig-cell:last-child {
-      border-right: none;
-    }
+    .a4-sig-cell:last-child { border-right: none; }
 
     .a4-sig-rule {
       border-top: 1px solid rgba(30, 58, 109, 0.55);
@@ -683,9 +591,6 @@
       letter-spacing: 0.3px;
     }
 
-    /* =========================================================================
-       SMARTPHONE & MOBILE TOUCH OPTIMIZATION (< 640px)
-       ========================================================================= */
     #a4-scale-viewport {
       width: 100%;
       display: flex;
@@ -694,169 +599,58 @@
     }
 
     @media (max-width: 639px) {
-      .glass-surface {
-        border-radius: 18px;
-      }
-      .glass-kpi-card {
-        border-radius: 16px;
-      }
-      .glass-field {
-        font-size: 16px !important;
-        min-height: 42px;
-      }
-      .btn-frosted,
-      .btn-saffron,
-      .btn-emerald {
-        min-height: 40px;
-      }
-      #toast-stack {
-        left: 12px !important;
-        right: 12px !important;
-        bottom: 12px !important;
-      }
-
-      /* Section 01 Product Sales stacked mobile cards */
-      .mobile-sales-table thead {
-        display: none;
-      }
-      .mobile-sales-table,
-      .mobile-sales-table tbody,
-      .mobile-sales-table tfoot {
-        display: block;
-        width: 100%;
-      }
+      .glass-surface { border-radius: 18px; }
+      .glass-kpi-card { border-radius: 16px; }
+      .glass-field { font-size: 16px !important; min-height: 42px; }
+      .btn-frosted, .btn-saffron, .btn-emerald { min-height: 40px; }
+      #toast-stack { left: 12px !important; right: 12px !important; bottom: 12px !important; }
+      .mobile-sales-table thead { display: none; }
+      .mobile-sales-table, .mobile-sales-table tbody, .mobile-sales-table tfoot { display: block; width: 100%; }
       .mobile-sales-table tbody tr {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px 10px;
-        padding: 12px;
-        margin-bottom: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.13);
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.035);
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; padding: 12px; margin-bottom: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 14px; background: rgba(255, 255, 255, 0.035);
       }
-      .mobile-sales-table tbody td {
-        padding: 0 !important;
-        border: none !important;
-      }
-      .mobile-sales-table tbody td[data-mobile-full="true"] {
-        grid-column: 1 / -1;
-      }
-      .mobile-sales-table tbody td[data-mobile-hide="true"] {
-        display: none !important;
-      }
+      .mobile-sales-table tbody td { padding: 0 !important; border: none !important; }
+      .mobile-sales-table tbody td[data-mobile-full="true"] { grid-column: 1 / -1; }
+      .mobile-sales-table tbody td[data-mobile-hide="true"] { display: none !important; }
       .mobile-sales-table tbody td[data-mobile-label]::before {
-        content: attr(data-mobile-label);
-        display: block;
-        font-size: 10px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #94a3b8;
-        margin-bottom: 4px;
-        text-align: left;
+        content: attr(data-mobile-label); display: block; font-size: 10px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 4px; text-align: left;
       }
-      .mobile-sales-table tbody td input.glass-field {
-        width: 100% !important;
-      }
+      .mobile-sales-table tbody td input.glass-field { width: 100% !important; }
       .mobile-sales-table tfoot tr {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 12px 14px;
-        border-radius: 14px;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 8px; padding: 12px 14px; border-radius: 14px;
       }
-      .mobile-sales-table tfoot td {
-        padding: 0 !important;
-        text-align: left !important;
-      }
-
-      /* Dynamic Entry Tables (Bank, Cash Outflow, Expense, Credit, Recovery) */
-      .mobile-entry-table thead {
-        display: none;
-      }
-      .mobile-entry-table,
-      .mobile-entry-table tbody {
-        display: block;
-        width: 100%;
-      }
+      .mobile-sales-table tfoot td { padding: 0 !important; text-align: left !important; }
+      .mobile-entry-table thead { display: none; }
+      .mobile-entry-table, .mobile-entry-table tbody { display: block; width: 100%; }
       .mobile-entry-table tbody tr {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-        padding: 10px;
-        margin-bottom: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.03);
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; margin-bottom: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; background: rgba(255, 255, 255, 0.03);
       }
-      .mobile-entry-table tbody td {
-        padding: 0 !important;
-        border: none !important;
-      }
-      .mobile-entry-table tbody td:first-child {
-        flex: 1 1 100%;
-      }
-      .mobile-entry-table tbody td:not(:first-child):not(:last-child) {
-        flex: 1 1 calc(50% - 28px);
-      }
-      .mobile-entry-table tbody td:last-child {
-        flex: 0 0 auto;
-        margin-left: auto;
-      }
+      .mobile-entry-table tbody td { padding: 0 !important; border: none !important; }
+      .mobile-entry-table tbody td:first-child { flex: 1 1 100%; }
+      .mobile-entry-table tbody td:not(:first-child):not(:last-child) { flex: 1 1 calc(50% - 28px); }
+      .mobile-entry-table tbody td:last-child { flex: 0 0 auto; margin-left: auto; }
       .mobile-entry-table tbody td input.glass-field,
-      .mobile-entry-table tbody td select.glass-field {
-        width: 100% !important;
-      }
+      .mobile-entry-table tbody td select.glass-field { width: 100% !important; }
     }
 
     @media print {
-      #a4-scale-viewport {
-        height: auto !important;
-        overflow: visible !important;
-        display: block !important;
-      }
-      .a4-glass-sheet {
-        transform: none !important;
-      }
-      @page {
-        size: A4 portrait;
-        margin: 0;
-      }
+      #a4-scale-viewport { height: auto !important; overflow: visible !important; display: block !important; }
+      .a4-glass-sheet { transform: none !important; }
+      @page { size: A4 portrait; margin: 0; }
       html, body {
-        width: 210mm;
-        height: 297mm;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+        width: 210mm; height: 297mm; margin: 0 !important; padding: 0 !important;
+        background: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
       }
-      .liquid-backdrop,
-      #security-gate,
-      #workspace-root,
-      #a4-preview-bar,
-      #toast-stack {
-        display: none !important;
-      }
-      #a4-preview-root {
-        display: block !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .a4-glass-sheet {
-        width: 210mm !important;
-        height: 297mm !important;
-        margin: 0 !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
+      .liquid-backdrop, #security-gate, #workspace-root, #a4-preview-bar, #toast-stack { display: none !important; }
+      #a4-preview-root { display: block !important; padding: 0 !important; margin: 0 !important; }
+      .a4-glass-sheet { width: 210mm !important; height: 297mm !important; margin: 0 !important; box-shadow: none !important; border: none !important; }
     }
   </style>
-</head>
+<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
 <body>
   <div id="app-container" style="display: flex; flex-direction: column; min-height: 100vh;">
     <!-- Liquid Fluid Animated Background -->
@@ -879,13 +673,12 @@
           <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#F37021] via-[#e25c0e] to-[#b54100] p-0.5 shadow-xl shadow-orange-600/35 border border-white/40">
             <div class="w-full h-full rounded-[14px] bg-[#F37021] flex items-center justify-center">
               <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="32" cy="32" r="24" fill="#F37021" stroke="#FFFFFF" stroke-width="2.5" />
-                <rect x="6" y="25" width="52" height="14" rx="2" fill="#0A3D91" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="32" cy="32" r="24" fill="#F37021" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                <rect x="6" y="25" width="52" height="14" rx="2" fill="#0A3D91" stroke="#FFFFFF" stroke-width="1.5"></rect>
                 <text x="32" y="34.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.6">IOCL</text>
               </svg>
             </div>
           </div>
-
           <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">IOCL Daily Sale Register</h1>
             <p class="text-xs text-slate-300/85 mt-0.5">M/S Chandra Pratima Petroleum, Vangaon</p>
@@ -895,36 +688,24 @@
         <div id="box-gate-login" class="space-y-3.5">
           <div>
             <label for="gate-userid" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">User ID</label>
-            <input
-              id="gate-userid"
-              type="text"
-              placeholder="Enter User ID"
-              autocomplete="off"
-              class="glass-field w-full px-3.5 py-2.5 text-sm font-semibold text-white"
-            />
+            <input id="gate-userid" type="text" placeholder="Enter User ID" autocomplete="off" class="glass-field w-full px-3.5 py-2.5 text-sm font-semibold text-white" value="">
           </div>
 
           <div>
             <label for="gate-password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Password</label>
             <div class="relative">
-              <input
-                id="gate-password"
-                type="password"
-                placeholder="Enter Password"
-                autocomplete="new-password"
-                class="glass-field w-full pl-3.5 pr-11 py-2.5 text-sm font-mono text-white"
-              />
+              <input id="gate-password" type="password" placeholder="Enter Password" autocomplete="new-password" class="glass-field w-full pl-3.5 pr-11 py-2.5 text-sm font-mono text-white" value="">
               <button id="btn-gate-eye" type="button" aria-label="Show or Hide Password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                 </svg>
               </button>
             </div>
           </div>
 
-          <div id="gate-error-alert" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-xs font-semibold text-rose-200 text-center">
-            Invalid User ID or Password.
+          <div id="gate-error-alert" class="px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-xs font-semibold text-rose-200 text-center hidden">
+            Please enter your User ID and Password.
           </div>
 
           <div id="gate-lockout-alert" class="hidden px-3.5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/45 text-xs font-bold text-amber-200 text-center">
@@ -934,13 +715,13 @@
           <button id="btn-gate-unlock" type="button" class="btn-saffron w-full py-3 text-sm font-extrabold tracking-wide cursor-pointer flex items-center justify-center gap-2">
             <span>Unlock Register</span>
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
             </svg>
           </button>
         </div>
 
         <p class="text-center text-[11px] text-slate-400 pt-1">
-          Private Authorized Access Only • G-Drive Auto-Save Ready
+          Private Authorized Access Only • Daily Auto-Save Ready
         </p>
       </div>
     </div>
@@ -948,7 +729,7 @@
     <!-- ====================================================================== -->
     <!-- 2. MAIN LIQUID GLASS INTERACTIVE WORKSPACE                             -->
     <!-- ====================================================================== -->
-    <div id="workspace-root" style="display: none;" class="hidden relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-7 space-y-4 sm:space-y-5">
+    <div id="workspace-root" style="display: none;" class="relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-7 space-y-4 sm:space-y-5 hidden">
 
       <!-- FULL-WIDTH TIERED EXECUTIVE HEADER -->
       <header class="glass-surface p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
@@ -956,8 +737,8 @@
         <div class="flex items-start sm:items-center gap-3 sm:gap-4">
           <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#F37021] via-[#e25c0e] to-[#b54100] flex items-center justify-center shadow-lg shadow-orange-600/30 border border-white/35 shrink-0">
             <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-12 sm:h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="32" cy="32" r="24" fill="#F37021" stroke="#FFFFFF" stroke-width="2.5" />
-              <rect x="6" y="25" width="52" height="14" rx="2" fill="#0A3D91" stroke="#FFFFFF" stroke-width="1.5" />
+              <circle cx="32" cy="32" r="24" fill="#F37021" stroke="#FFFFFF" stroke-width="2.5"></circle>
+              <rect x="6" y="25" width="52" height="14" rx="2" fill="#0A3D91" stroke="#FFFFFF" stroke-width="1.5"></rect>
               <text x="32" y="34.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.6">IOCL</text>
             </svg>
           </div>
@@ -968,7 +749,7 @@
               </span>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold tracking-wider uppercase rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/35">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="ui-sync-status">Cloud Database Active</span>
+                <span id="ui-sync-status">Daily Auto-Save Active</span>
               </span>
             </div>
             <h1 class="text-base sm:text-xl lg:text-2xl font-extrabold tracking-tight text-white leading-snug break-words">
@@ -984,20 +765,24 @@
         <!-- TIER 2: Local Google Drive Folder Auto-Save & Backup Buttons -->
         <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
           <div class="col-span-2 sm:w-auto flex items-center justify-center sm:justify-start px-3.5 py-2 bg-white/5 border border-white/10 rounded-xl text-xs font-bold text-sky-200 gap-2">
-            <svg class="w-4 h-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
-            <span id="ui-cloud-account-email" class="truncate">Local Auto-Save Active</span>
+            <svg class="w-4 h-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"></path></svg>
+            <span id="ui-cloud-account-email" class="truncate">Daily Auto-Save Active (Local + DB)</span>
           </div>
+
+          <button id="btn-reconnect-gdrive" type="button" title="Resume Auto-Save to previously linked Local G-Drive file" class="hidden col-span-2 sm:w-auto btn-emerald justify-center px-3 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+            <span id="ui-reconnect-label" class="truncate">↻ Reconnect G-Drive File</span>
+          </button>
 
           <button id="btn-link-local-gdrive" type="button" title="Select or Create JSON File inside Local Google Drive Folder for Auto-Save" class="btn-saffron w-full sm:w-auto justify-center px-3 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
             </svg>
             <span class="truncate">Link Local G-Drive File</span>
           </button>
 
           <button id="btn-open-local-gdrive" type="button" title="Load &amp; Link Existing File from Local Google Drive Folder" class="btn-frosted w-full sm:w-auto justify-center px-3 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
             <svg class="w-4 h-4 shrink-0 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"></path>
             </svg>
             <span class="truncate">Open G-Drive File</span>
           </button>
@@ -1009,84 +794,100 @@
           <button id="btn-import-json" type="button" title="Restore Dates from JSON Backup" class="btn-frosted w-full sm:w-auto justify-center px-3 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
             <span>Restore Backup</span>
           </button>
-          <input id="inp-import-json" type="file" accept=".json,application/json" class="hidden" />
+          <input id="inp-import-json" type="file" accept=".json,application/json" class="hidden">
 
-          <button id="btn-top-save-html" type="button" title="Download Portable index.html" class="btn-emerald w-full sm:w-auto justify-center px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+          <button id="btn-top-save-html" type="button" title="Download Clean Portable index.html for GitHub" class="btn-emerald w-full sm:w-auto justify-center px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
             </svg>
             <span>Save index.html</span>
           </button>
 
           <button id="btn-top-lock" type="button" title="Lock Register" class="btn-frosted w-full sm:w-auto justify-center px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer text-rose-200 border-rose-400/25 sm:ml-0">
             <svg class="w-3.5 h-3.5 shrink-0 text-rose-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
             </svg>
             <span>Lock</span>
           </button>
         </div>
 
         <!-- TIER 3: Date Picker, Presets & Primary Register Actions -->
-        <div class="glass-toolbar-strip p-2.5 sm:p-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3 mt-3">
-          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
-            <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2 px-3 py-2 rounded-xl bg-white/[0.05] border border-white/12 w-full sm:w-auto">
+        <div class="glass-toolbar-strip p-2.5 sm:p-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 mt-3">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap xl:flex-nowrap items-stretch sm:items-center gap-2 w-full xl:w-auto">
+            <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 w-full sm:w-auto shrink-0">
               <div class="flex items-center gap-2">
                 <div>
                   <label for="reg-date-picker" class="block text-[9px] uppercase tracking-wider text-slate-400 font-bold">Register Date</label>
-                  <input id="reg-date-picker" type="date" class="bg-transparent text-xs sm:text-sm font-semibold text-white outline-none mono-num cursor-pointer" />
+                  <input id="reg-date-picker" type="date" class="bg-transparent text-xs sm:text-sm font-semibold text-white outline-none mono-num cursor-pointer">
                 </div>
-                <span id="ui-short-date" class="px-2 py-0.5 text-xs mono-num font-bold rounded-md bg-sky-500/20 text-sky-200 border border-sky-400/30">
-                  08-11-26
-                </span>
+                <span id="ui-short-date" class="px-2 py-0.5 text-xs mono-num font-bold rounded-md bg-sky-500/20 text-sky-200 border border-sky-400/30 whitespace-nowrap">08-11-26</span>
               </div>
               <div class="flex items-center gap-1.5 ml-auto sm:ml-0">
-                <button id="btn-pull-prev-cl" type="button" title="Pull Previous Day Closing Totals into Opening Balances" class="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 hover:bg-emerald-500/35 transition cursor-pointer">
+                <button id="btn-go-today" type="button" title="Jump to Today's Daily Sheet (Auto-carries previous CL if new)" class="px-2 py-1.5 text-[11px] font-bold rounded-lg bg-sky-500/20 text-sky-200 border border-sky-400/35 hover:bg-sky-500/35 transition cursor-pointer whitespace-nowrap">
+                  Today
+                </button>
+                <button id="btn-pull-prev-cl" type="button" title="Pull Nearest Previous Saved Day Closing Totals into Opening Balances" class="px-2 py-1.5 text-[11px] font-bold rounded-lg bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 hover:bg-emerald-500/35 transition cursor-pointer whitespace-nowrap">
                   ↻ Prev CL
                 </button>
-                <button id="btn-save-date-now" type="button" title="Save Current Date to Local & G-Drive" class="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-orange-500/25 text-orange-200 border border-orange-400/40 hover:bg-orange-500/40 transition cursor-pointer">
+                <button id="btn-save-date-now" type="button" title="Save Current Date to Local, IndexedDB &amp; G-Drive" class="px-2 py-1.5 text-[11px] font-bold rounded-lg bg-orange-500/25 text-orange-200 border border-orange-400/40 hover:bg-orange-500/40 transition cursor-pointer whitespace-nowrap">
                   💾 Save Date
                 </button>
               </div>
             </div>
 
-            <select id="reg-preset-select" aria-label="Load Register Preset" class="glass-field w-full sm:w-auto px-3 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
-              <option value="08-NOV">Preset: 08-NOV-26 (Latest)</option>
-              <option value="04-NOV">Preset: 04-NOV-26</option>
-              <option value="02-NOV">Preset: 02-NOV-26</option>
-              <option value="01-NOV">Preset: 01-NOV-26</option>
+            <select id="reg-preset-select" aria-label="Load Register Preset" class="glass-field w-full sm:w-auto px-2.5 py-2 text-xs font-semibold cursor-pointer shrink-0">
+              <option value="" selected disabled>Load Preset...</option>
+              <option value="08-NOV">Preset: 08-NOV-26 (Sample)</option>
               <option value="BLANK">Blank New Register</option>
             </select>
           </div>
 
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
-            <button id="btn-next-day-rollover" type="button" title="Roll Closing Totals (CL) into Tomorrow's Opening Balances & Save New Date" class="col-span-2 sm:col-span-1 btn-emerald justify-center px-3.5 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap xl:flex-nowrap items-center gap-2 w-full xl:w-auto shrink-0">
+            <button id="btn-next-day-rollover" type="button" title="Roll Closing Totals (CL) into Tomorrow's Opening Balances &amp; Save New Date" class="col-span-2 sm:col-span-1 btn-emerald justify-center px-3 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
               <span>» Next Day (CL → Open)</span>
             </button>
 
-            <button id="btn-open-a4-preview" type="button" class="btn-frosted justify-center px-3.5 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer">
+            <button id="btn-open-a4-preview" type="button" class="btn-frosted justify-center px-3 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
               <svg class="w-4 h-4 shrink-0 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
               </svg>
               <span>A4 Preview</span>
             </button>
 
-            <button id="btn-print-direct" type="button" class="btn-saffron justify-center px-4 py-2 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer">
+            <button id="btn-print-direct" type="button" class="btn-saffron justify-center px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
               <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
               </svg>
               <span>Print / PDF</span>
             </button>
           </div>
         </div>
 
-        <!-- TIER 4: Saved Daily Dates Timeline -->
-        <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 mt-2">
-          <div class="flex items-center gap-2 text-[11px] text-slate-300/80">
+        <!-- TIER 4: Compact Single-Row Saved Daily Sheets Selector (Zero Clutter) -->
+        <div id="tier-saved-sheets" class="pt-2.5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mt-2">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-300/80">
             <span class="font-bold uppercase tracking-wider text-cyan-300">Saved Daily Sheets:</span>
-            <span id="ui-saved-count" class="px-2 py-0.5 rounded bg-white/10 mono-num text-[10px]">1 Date</span>
+            <span id="ui-saved-count" class="px-2 py-0.5 rounded bg-white/10 mono-num text-[10px] font-semibold text-white">1 Date</span>
+            <span id="ui-daily-autosave-time" class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 mono-num text-[10px]">Daily Auto-Saved</span>
+            <span id="ui-draft-badge" class="hidden px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/35 text-amber-200 text-[10px] font-semibold">Draft (Auto-saves on edit)</span>
           </div>
-          <div id="ui-saved-dates-list" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="ui-saved-month-select" aria-label="Filter saved sheets by month" class="glass-field px-2.5 py-1.5 text-xs font-semibold cursor-pointer"></select>
+
+            <div class="inline-flex items-center gap-1">
+              <button id="btn-saved-prev" type="button" aria-label="Previous saved date" class="btn-frosted px-2.5 py-1.5 text-xs mono-num cursor-pointer">‹</button>
+              <select id="ui-saved-date-select" aria-label="Select saved daily sheet" class="glass-field px-2.5 py-1.5 text-xs mono-num font-bold text-orange-200 cursor-pointer min-w-[155px]"></select>
+              <button id="btn-saved-next" type="button" aria-label="Next saved date" class="btn-frosted px-2.5 py-1.5 text-xs mono-num cursor-pointer">›</button>
+            </div>
+
+            <button id="btn-delete-saved-date" type="button" aria-label="Delete current saved date" class="hidden btn-row-del px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer">Delete Date</button>
+            <div id="box-confirm-del-date" class="hidden inline-flex items-center gap-1">
+              <button id="btn-confirm-del-date" type="button" class="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-rose-500/35 border border-rose-400/50 text-white cursor-pointer">Confirm Delete</button>
+              <button id="btn-cancel-del-date" type="button" class="btn-frosted px-2 py-1.5 text-[11px] cursor-pointer">Cancel</button>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -1099,7 +900,7 @@
           </div>
           <div id="kpi-e10" class="mt-2.5 text-2xl sm:text-3xl font-extrabold mono-num text-white tracking-tight">₹0.00</div>
           <div class="mt-1.5 flex items-center justify-between text-xs text-slate-300/75">
-            <span>Fuel Volume: <strong id="kpi-liters" class="mono-num text-white">0 L</strong></span>
+            <span>Fuel Volume: <strong id="kpi-liters" class="mono-num text-white">0.00 L</strong></span>
             <span id="kpi-fuel-val" class="mono-num text-orange-300">₹0.00</span>
           </div>
         </div>
@@ -1174,10 +975,10 @@
                   <span class="sm:hidden mono-num text-[11px] text-orange-300 mr-1.5">R5 •</span>MS (Motor Spirit / Petrol)
                 </td>
                 <td data-mobile-label="Sale Volume (L)" class="py-2.5 px-2 text-right">
-                  <input id="inp-ms-qty" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-28 sm:w-36 px-3 py-1.5 text-sm font-semibold" />
+                  <input id="inp-ms-qty" aria-label="MS Sale Volume Liters" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-28 sm:w-36 px-3 py-1.5 text-sm font-semibold">
                 </td>
                 <td data-mobile-label="Rate (₹ / L)" class="py-2.5 px-2 text-right">
-                  <input id="inp-ms-rate" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-24 sm:w-28 px-3 py-1.5 text-sm" />
+                  <input id="inp-ms-rate" aria-label="MS Rate per Liter" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-24 sm:w-28 px-3 py-1.5 text-sm">
                 </td>
                 <td data-mobile-full="true" data-mobile-label="MS Amount (₹)" class="py-2.5 px-2 text-right">
                   <span id="out-ms-amt" class="mono-num font-bold text-white text-base">₹0.00</span>
@@ -1190,10 +991,10 @@
                   <span class="sm:hidden mono-num text-[11px] text-sky-300 mr-1.5">R6 •</span>HSD (High Speed Diesel)
                 </td>
                 <td data-mobile-label="Sale Volume (L)" class="py-2.5 px-2 text-right">
-                  <input id="inp-hsd-qty" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-28 sm:w-36 px-3 py-1.5 text-sm font-semibold" />
+                  <input id="inp-hsd-qty" aria-label="HSD Sale Volume Liters" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-28 sm:w-36 px-3 py-1.5 text-sm font-semibold">
                 </td>
                 <td data-mobile-label="Rate (₹ / L)" class="py-2.5 px-2 text-right">
-                  <input id="inp-hsd-rate" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-24 sm:w-28 px-3 py-1.5 text-sm" />
+                  <input id="inp-hsd-rate" aria-label="HSD Rate per Liter" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-24 sm:w-28 px-3 py-1.5 text-sm">
                 </td>
                 <td data-mobile-full="true" data-mobile-label="HSD Amount (₹)" class="py-2.5 px-2 text-right">
                   <span id="out-hsd-amt" class="mono-num font-bold text-white text-base">₹0.00</span>
@@ -1209,7 +1010,7 @@
                 <td data-mobile-hide="true" class="py-2.5 px-2 text-right text-xs text-slate-400">—</td>
                 <td data-mobile-hide="true" class="py-2.5 px-2 text-right text-xs text-slate-400">—</td>
                 <td data-mobile-full="true" data-mobile-label="Oil Sale Amount (₹)" class="py-2.5 px-2 text-right">
-                  <input id="inp-oil-sale" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-1.5 text-sm font-semibold" />
+                  <input id="inp-oil-sale" aria-label="Oil Sale Amount" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-1.5 text-sm font-semibold">
                 </td>
               </tr>
 
@@ -1219,7 +1020,7 @@
                   <div class="flex flex-wrap items-center gap-2">
                     <span><span class="sm:hidden mono-num text-[11px] text-emerald-300 mr-1.5">R8 •</span>Credit Recovery Inflow</span>
                     <label class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 cursor-pointer">
-                      <input id="chk-sync-recovery" type="checkbox" class="accent-emerald-400 cursor-pointer" />
+                      <input id="chk-sync-recovery" type="checkbox" class="accent-emerald-400 cursor-pointer">
                       <span>Auto-Sync with Credit Recovery (Sec 5)</span>
                     </label>
                   </div>
@@ -1227,7 +1028,7 @@
                 <td data-mobile-hide="true" class="py-2.5 px-2 text-right text-xs text-slate-400">—</td>
                 <td data-mobile-hide="true" class="py-2.5 px-2 text-right text-xs text-slate-400">—</td>
                 <td data-mobile-full="true" data-mobile-label="Recovery Amount (₹)" class="py-2.5 px-2 text-right">
-                  <input id="inp-recovery-inflow" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-1.5 text-sm font-semibold" />
+                  <input id="inp-recovery-inflow" aria-label="Credit Recovery Inflow Amount" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-1.5 text-sm font-semibold">
                 </td>
               </tr>
             </tbody>
@@ -1258,19 +1059,17 @@
                   <p class="text-xs text-slate-300/70">POS/UPI collections (C14) + Opening Balance + Bank Credits/RTGS</p>
                 </div>
               </div>
-              <button id="btn-add-bank-entry" type="button" class="btn-frosted px-3 py-1.5 text-xs cursor-pointer">
-                + Add Bank Entry
-              </button>
+              <button id="btn-add-bank-entry" type="button" class="btn-frosted px-3 py-1.5 text-xs cursor-pointer">+ Add Bank Entry</button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
                 <label for="inp-phonepe" class="block text-xs font-semibold text-sky-200 mb-1">Phone Pe Collection (C12)</label>
-                <input id="inp-phonepe" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full px-3 py-2 text-sm font-bold" />
+                <input id="inp-phonepe" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full px-3 py-2 text-sm font-bold">
               </div>
               <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
                 <label for="inp-paytm" class="block text-xs font-semibold text-sky-200 mb-1">Paytm / Card Collection (C13)</label>
-                <input id="inp-paytm" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full px-3 py-2 text-sm font-bold" />
+                <input id="inp-paytm" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full px-3 py-2 text-sm font-bold">
               </div>
             </div>
 
@@ -1287,7 +1086,7 @@
                 <label for="inp-ac-open" class="text-xs font-bold uppercase tracking-wider text-slate-200">A/c Opening Balance (Cell A13 / C15)</label>
                 <span class="block text-[11px] text-slate-400">Previous day's A/c CL Total</span>
               </div>
-              <input id="inp-ac-open" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-44 px-3 py-2 text-sm font-bold text-amber-200" />
+              <input id="inp-ac-open" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-44 px-3 py-2 text-sm font-bold text-amber-200">
             </div>
 
             <div class="overflow-x-auto">
@@ -1329,7 +1128,7 @@
                 <label for="inp-sbi-bal" class="text-xs font-bold uppercase tracking-wider text-blue-200">SBI Account Balance</label>
                 <span class="block text-[11px] text-slate-400">Carry-forward reserve balance</span>
               </div>
-              <input id="inp-sbi-bal" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-2 text-sm font-bold text-blue-200" />
+              <input id="inp-sbi-bal" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-2 text-sm font-bold text-blue-200">
             </div>
 
             <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3">
@@ -1341,15 +1140,15 @@
               <div class="space-y-2.5 text-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
                   <label for="inp-iocl-open" class="text-xs text-slate-300">IOCL Opening Bal (E12/F12)</label>
-                  <input id="inp-iocl-open" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-1.5 text-sm font-semibold" />
+                  <input id="inp-iocl-open" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-1.5 text-sm font-semibold">
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
                   <label for="inp-iocl-cred" class="text-xs text-emerald-300">+ RTGS / Receipts Credited</label>
-                  <input id="inp-iocl-cred" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-1.5 text-sm font-semibold text-emerald-300" />
+                  <input id="inp-iocl-cred" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-1.5 text-sm font-semibold text-emerald-300">
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
                   <label for="inp-iocl-deb" class="text-xs text-rose-300">- Tanker Load / Debit</label>
-                  <input id="inp-iocl-deb" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-1.5 text-sm font-semibold text-rose-300" />
+                  <input id="inp-iocl-deb" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-1.5 text-sm font-semibold text-rose-300">
                 </div>
               </div>
             </div>
@@ -1377,9 +1176,7 @@
                   <p class="text-xs text-slate-300/70">Auto-computed daily cash + opening cash minus bank/returns</p>
                 </div>
               </div>
-              <button id="btn-add-cash-out" type="button" class="btn-frosted px-3 py-1.5 text-xs cursor-pointer">
-                + Add Cash Outflow
-              </button>
+              <button id="btn-add-cash-out" type="button" class="btn-frosted px-3 py-1.5 text-xs cursor-pointer">+ Add Cash Outflow</button>
             </div>
 
             <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-between gap-2">
@@ -1395,7 +1192,7 @@
                 <label for="inp-open-cash" class="text-xs font-bold uppercase tracking-wider text-slate-200">Opening Cash (Cell A26 / C26)</label>
                 <span class="block text-[11px] text-slate-400">Previous day's Cash CL Total</span>
               </div>
-              <input id="inp-open-cash" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-44 px-3 py-2 text-sm font-bold text-amber-200" />
+              <input id="inp-open-cash" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-44 px-3 py-2 text-sm font-bold text-amber-200">
             </div>
 
             <div class="formula-banner px-4 py-2 flex items-center justify-between">
@@ -1436,9 +1233,7 @@
                   <p class="text-xs text-slate-300/70">Daily station expenses &amp; cumulative expense balance</p>
                 </div>
               </div>
-              <button id="btn-add-expense" type="button" class="btn-frosted px-3 py-1.5 text-xs cursor-pointer">
-                + Add Expense
-              </button>
+              <button id="btn-add-expense" type="button" class="btn-frosted px-3 py-1.5 text-xs cursor-pointer">+ Add Expense</button>
             </div>
 
             <div class="overflow-x-auto">
@@ -1467,7 +1262,7 @@
                 <label for="inp-open-exp" class="text-xs font-bold uppercase tracking-wider text-slate-200">Opening Expense Balance (D26)</label>
                 <span class="block text-[11px] text-slate-400">Previous day's Expense CL Total</span>
               </div>
-              <input id="inp-open-exp" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-44 px-3 py-2 text-sm font-bold text-amber-200" />
+              <input id="inp-open-exp" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-44 px-3 py-2 text-sm font-bold text-amber-200">
             </div>
           </div>
 
@@ -1493,21 +1288,17 @@
                   <p class="text-xs text-slate-300/70">Today's credit sales (C38) + Opening Credit - Party Recoveries</p>
                 </div>
               </div>
-              <button id="btn-add-recovery" type="button" class="btn-frosted px-3 py-1.5 text-xs cursor-pointer">
-                + Add Party Recovery
-              </button>
+              <button id="btn-add-recovery" type="button" class="btn-frosted px-3 py-1.5 text-xs cursor-pointer">+ Add Party Recovery</button>
             </div>
 
             <div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label for="inp-credit-given" class="text-xs font-bold uppercase tracking-wider text-indigo-200">Credit Given Today (Cell C38)</label>
-                <button id="btn-toggle-credit-list" type="button" class="text-[11px] font-semibold text-sky-300 hover:text-sky-200 underline cursor-pointer">
-                  Itemize Credit Parties
-                </button>
+                <button id="btn-toggle-credit-list" type="button" class="text-[11px] font-semibold text-sky-300 hover:text-sky-200 underline cursor-pointer">Itemize Credit Parties</button>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span class="text-xs text-slate-400">Deducted from Cash (C25) &amp; added to Credit</span>
-                <input id="inp-credit-given" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-2 text-sm font-bold" />
+                <input id="inp-credit-given" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-2 text-sm font-bold">
               </div>
 
               <div id="box-credit-parties" class="hidden pt-2 border-t border-white/10 space-y-2">
@@ -1526,7 +1317,7 @@
                 <label for="inp-open-credit" class="text-xs font-bold uppercase tracking-wider text-slate-200">Opening Credit Balance (A39 / C39)</label>
                 <span class="block text-[11px] text-slate-400">Previous day's Credit CL Total</span>
               </div>
-              <input id="inp-open-credit" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-2 text-sm font-bold text-amber-200" />
+              <input id="inp-open-credit" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-2 text-sm font-bold text-amber-200">
             </div>
 
             <div class="formula-banner px-4 py-2 flex items-center justify-between">
@@ -1573,7 +1364,7 @@
                   <label for="inp-open-oil" class="text-xs font-bold uppercase tracking-wider text-slate-200">Opening Oil Stock (D39 / F38)</label>
                   <span class="block text-[11px] text-slate-400">Previous day's Oil CL Total</span>
                 </div>
-                <input id="inp-open-oil" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-2 text-sm font-bold text-amber-200" />
+                <input id="inp-open-oil" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full sm:w-40 px-3 py-2 text-sm font-bold text-amber-200">
               </div>
 
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
@@ -1606,9 +1397,7 @@
               <p class="text-xs text-slate-300/70">Register footer partner capital / account standing (Rows 50–52)</p>
             </div>
           </div>
-          <button id="btn-add-partner" type="button" class="btn-frosted px-3 py-1.5 text-xs cursor-pointer">
-            + Add Partner
-          </button>
+          <button id="btn-add-partner" type="button" class="btn-frosted px-3 py-1.5 text-xs cursor-pointer">+ Add Partner</button>
         </div>
 
         <div id="grid-partners" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -1625,296 +1414,182 @@
           <span class="text-xs sm:text-sm font-bold text-white leading-snug">Liquid Transparent Glass A4 Register (Print &amp; PDF Ready)</span>
         </div>
         <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
-          <button id="btn-close-a4-preview" type="button" class="btn-frosted justify-center px-3.5 py-2 sm:py-1.5 text-xs inline-flex items-center cursor-pointer">
-            ← Back to Editor
-          </button>
-          <button id="btn-print-from-a4" type="button" class="btn-saffron justify-center px-4 py-2 sm:py-1.5 text-xs font-bold inline-flex items-center cursor-pointer">
-            Print / Save PDF
-          </button>
+          <button id="btn-close-a4-preview" type="button" class="btn-frosted justify-center px-3.5 py-2 sm:py-1.5 text-xs inline-flex items-center cursor-pointer">← Back to Editor</button>
+          <button id="btn-print-from-a4" type="button" class="btn-saffron justify-center px-4 py-2 sm:py-1.5 text-xs font-bold inline-flex items-center cursor-pointer">Print / Save PDF</button>
         </div>
       </div>
 
       <div id="a4-scale-viewport">
-      <div id="a4-paper" class="a4-glass-sheet mx-auto">
-        <div class="a4-glass-aura" aria-hidden="true"></div>
-        <div class="a4-bg-watermark">
-          <span>INDIANOIL • CHANDRA PRATIMA PETROLEUM</span>
-        </div>
+        <div id="a4-paper" class="a4-glass-sheet mx-auto">
+          <div class="a4-glass-aura" aria-hidden="true"></div>
+          <div class="a4-bg-watermark"><span>INDIANOIL • CHANDRA PRATIMA PETROLEUM</span></div>
 
-        <div class="a4-outer-border">
-          <!-- Executive IndianOil Masthead -->
-          <div class="a4-masthead">
-            <div style="display:flex;align-items:center;gap:9px;">
-              <svg viewBox="0 0 64 64" style="width:36px;height:36px;flex-shrink:0;" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="32" cy="32" r="29" fill="#FFFFFF" />
-                <circle cx="32" cy="32" r="24" fill="#F37021" />
-                <rect x="4" y="24" width="56" height="16" rx="2" fill="#0A3D91" stroke="#FFFFFF" stroke-width="1.5" />
-                <text x="32" y="34.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8.2" letter-spacing="0.5">IndianOil</text>
-              </svg>
-              <div>
-                <div style="font-size:6.2pt;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#FDBA74;">
-                  Indian Oil Corporation Limited • Authorized Dealer Statement
-                </div>
-                <div style="font-size:10.5pt;font-weight:800;letter-spacing:0.2px;line-height:1.15;">
-                  M/S CHANDRA PRATIMA PETROLEUM
-                </div>
-                <div style="font-size:6.9pt;color:#DBEAFE;font-weight:600;">
-                  VANGAON, DIST. PALGHAR — 401103, MAHARASHTRA
+          <div class="a4-outer-border">
+            <div class="a4-masthead">
+              <div style="display:flex;align-items:center;gap:9px;">
+                <svg viewBox="0 0 64 64" style="width:36px;height:36px;flex-shrink:0;" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="32" cy="32" r="29" fill="#FFFFFF"></circle>
+                  <circle cx="32" cy="32" r="24" fill="#F37021"></circle>
+                  <rect x="4" y="24" width="56" height="16" rx="2" fill="#0A3D91" stroke="#FFFFFF" stroke-width="1.5"></rect>
+                  <text x="32" y="34.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8.2" letter-spacing="0.5">IndianOil</text>
+                </svg>
+                <div>
+                  <div style="font-size:6.2pt;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#FDBA74;">Indian Oil Corporation Limited • Authorized Dealer Statement</div>
+                  <div style="font-size:10.5pt;font-weight:800;letter-spacing:0.2px;line-height:1.15;">M/S CHANDRA PRATIMA PETROLEUM</div>
+                  <div style="font-size:6.9pt;color:#DBEAFE;font-weight:600;">VANGAON, DIST. PALGHAR — 401103, MAHARASHTRA</div>
                 </div>
               </div>
-            </div>
 
-            <div style="text-align:right;background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.34);border-radius:4px;padding:4px 9px;">
-              <div style="font-size:6.2pt;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#FED7AA;">
-                DAILY SALE REGISTER
-              </div>
-              <div id="p-date" class="a4-right-num" style="font-size:9.8pt;font-weight:800;color:#ffffff;line-height:1.15;">
-                08-11-26
-              </div>
-              <div id="p-ref" class="a4-right-num" style="font-size:6pt;color:#BFDBFE;">
-                DOC: IOCL-DSR-08-11-26
-              </div>
-            </div>
-          </div>
-
-          <!-- 4-KPI Summary Bar -->
-          <div class="a4-kpi-bar">
-            <div class="a4-kpi-box">
-              <div style="font-size:5.9pt;font-weight:800;text-transform:uppercase;color:#475569;letter-spacing:0.3px;">Gross Sale &amp; Inflow</div>
-              <div id="p-kpi-e10" class="a4-right-num" style="font-size:9.2pt;font-weight:800;color:#072B66;">₹0.00</div>
-            </div>
-            <div class="a4-kpi-box">
-              <div style="font-size:5.9pt;font-weight:800;text-transform:uppercase;color:#475569;letter-spacing:0.3px;">Cash Closing Bal</div>
-              <div id="p-kpi-c30" class="a4-right-num" style="font-size:9.2pt;font-weight:800;color:#065F46;">₹0.00</div>
-            </div>
-            <div class="a4-kpi-box">
-              <div style="font-size:5.9pt;font-weight:800;text-transform:uppercase;color:#475569;letter-spacing:0.3px;">Bank A/c Closing (CL)</div>
-              <div id="p-kpi-ac" class="a4-right-num" style="font-size:9.2pt;font-weight:800;color:#0A3D91;">₹0.00</div>
-            </div>
-            <div class="a4-kpi-box">
-              <div style="font-size:5.9pt;font-weight:800;text-transform:uppercase;color:#475569;letter-spacing:0.3px;">Credit Closing Bal</div>
-              <div id="p-kpi-c43" class="a4-right-num" style="font-size:9.2pt;font-weight:800;color:#9A3412;">₹0.00</div>
-            </div>
-          </div>
-
-          <!-- Auto-Filling Ledger Tiers -->
-          <div class="a4-ledger-stack">
-            <div class="a4-tier">
-              <div class="a4-pane-title saffron">
-                <span><span class="a4-sec-tag saffron">01</span>Product Sales &amp; Direct Inflows</span>
-                <span id="p-fuel-vol" class="a4-right-num" style="font-size:6.8pt;">Fuel Vol: 0.00 L</span>
-              </div>
-              <table class="a4-ledger-tbl">
-                <thead>
-                  <tr>
-                    <th>Product / Particular</th>
-                    <th style="text-align:right;width:20%;">Total Sale (L)</th>
-                    <th style="text-align:right;width:16%;">Rate (₹/L)</th>
-                    <th style="text-align:right;width:24%;">Calculation (₹)</th>
-                  </tr>
-                </thead>
-                <tbody id="p-tbody-sales"></tbody>
-              </table>
-              <div class="a4-cl-strip saffron">
-                <span>TOTAL GROSS SALE &amp; INFLOWS</span>
-                <span id="p-total-e10" class="a4-right-num">₹0.00</span>
+              <div style="text-align:right;background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.34);border-radius:4px;padding:4px 9px;">
+                <div style="font-size:6.2pt;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#FED7AA;">DAILY SALE REGISTER</div>
+                <div id="p-date" class="a4-right-num" style="font-size:9.8pt;font-weight:800;color:#ffffff;line-height:1.15;">08-11-26</div>
+                <div id="p-ref" class="a4-right-num" style="font-size:6pt;color:#BFDBFE;">DOC: IOCL-DSR-08-NOV-26</div>
               </div>
             </div>
 
-            <div class="a4-tier a4-tier-flex">
-              <div class="a4-grid-asymmetric">
-                <div class="a4-pane a4-pane-divider">
-                  <div class="a4-pane-title">
-                    <span><span class="a4-sec-tag">02A</span>A/c Details &amp; Digital Collections</span>
+            <div class="a4-kpi-bar">
+              <div class="a4-kpi-box">
+                <div style="font-size:5.9pt;font-weight:800;text-transform:uppercase;color:#475569;letter-spacing:0.3px;">Gross Sale &amp; Inflow</div>
+                <div id="p-kpi-e10" class="a4-right-num" style="font-size:9.2pt;font-weight:800;color:#072B66;">₹0.00</div>
+              </div>
+              <div class="a4-kpi-box">
+                <div style="font-size:5.9pt;font-weight:800;text-transform:uppercase;color:#475569;letter-spacing:0.3px;">Cash Closing Bal</div>
+                <div id="p-kpi-c30" class="a4-right-num" style="font-size:9.2pt;font-weight:800;color:#065F46;">₹0.00</div>
+              </div>
+              <div class="a4-kpi-box">
+                <div style="font-size:5.9pt;font-weight:800;text-transform:uppercase;color:#475569;letter-spacing:0.3px;">Bank A/c Closing (CL)</div>
+                <div id="p-kpi-ac" class="a4-right-num" style="font-size:9.2pt;font-weight:800;color:#0A3D91;">₹0.00</div>
+              </div>
+              <div class="a4-kpi-box">
+                <div style="font-size:5.9pt;font-weight:800;text-transform:uppercase;color:#475569;letter-spacing:0.3px;">Credit Closing Bal</div>
+                <div id="p-kpi-c43" class="a4-right-num" style="font-size:9.2pt;font-weight:800;color:#9A3412;">₹0.00</div>
+              </div>
+            </div>
+
+            <div class="a4-ledger-stack">
+              <div class="a4-tier">
+                <div class="a4-pane-title saffron">
+                  <span><span class="a4-sec-tag saffron">01</span>Product Sales &amp; Direct Inflows</span>
+                  <span id="p-fuel-vol" class="a4-right-num" style="font-size:6.8pt;">Fuel Vol: 0.00 L</span>
+                </div>
+                <table class="a4-ledger-tbl">
+                  <thead>
+                    <tr>
+                      <th>Product / Particular</th>
+                      <th style="text-align:right;width:20%;">Total Sale (L)</th>
+                      <th style="text-align:right;width:16%;">Rate (₹/L)</th>
+                      <th style="text-align:right;width:24%;">Calculation (₹)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="p-tbody-sales"></tbody>
+                </table>
+                <div class="a4-cl-strip saffron">
+                  <span>TOTAL GROSS SALE &amp; INFLOWS</span>
+                  <span id="p-total-e10" class="a4-right-num">₹0.00</span>
+                </div>
+              </div>
+
+              <div class="a4-tier a4-tier-flex">
+                <div class="a4-grid-asymmetric">
+                  <div class="a4-pane a4-pane-divider">
+                    <div class="a4-pane-title"><span><span class="a4-sec-tag">02A</span>A/c Details &amp; Digital Collections</span></div>
+                    <table class="a4-ledger-tbl">
+                      <thead><tr><th>Transaction Type</th><th style="text-align:right;width:36%;">Amount (₹)</th></tr></thead>
+                      <tbody id="p-tbody-ac"></tbody>
+                    </table>
+                    <div class="a4-auto-fill"></div>
+                    <div class="a4-cl-strip"><span>A/C CLOSING TOTAL (CL)</span><span id="p-total-ac" class="a4-right-num">₹0.00</span></div>
                   </div>
-                  <table class="a4-ledger-tbl">
-                    <thead>
-                      <tr>
-                        <th>Transaction Type</th>
-                        <th style="text-align:right;width:36%;">Amount (₹)</th>
-                      </tr>
-                    </thead>
-                    <tbody id="p-tbody-ac"></tbody>
-                  </table>
-                  <div class="a4-auto-fill"></div>
-                  <div class="a4-cl-strip">
-                    <span>A/C CLOSING TOTAL (CL)</span>
-                    <span id="p-total-ac" class="a4-right-num">₹0.00</span>
-                  </div>
-                </div>
-
-                <div class="a4-pane">
-                  <div class="a4-pane-title">
-                    <span><span class="a4-sec-tag">02B</span>SBI &amp; IOCL Account</span>
-                  </div>
-                  <table class="a4-ledger-tbl">
-                    <thead>
-                      <tr>
-                        <th>Account Head</th>
-                        <th style="text-align:right;width:42%;">Balance (₹)</th>
-                      </tr>
-                    </thead>
-                    <tbody id="p-tbody-iocl"></tbody>
-                  </table>
-                  <div class="a4-auto-fill"></div>
-                  <div class="a4-cl-strip">
-                    <span>IOCL CLOSING TOTAL (CL)</span>
-                    <span id="p-total-iocl" class="a4-right-num">₹0.00</span>
+                  <div class="a4-pane">
+                    <div class="a4-pane-title"><span><span class="a4-sec-tag">02B</span>SBI &amp; IOCL Account</span></div>
+                    <table class="a4-ledger-tbl">
+                      <thead><tr><th>Account Head</th><th style="text-align:right;width:42%;">Balance (₹)</th></tr></thead>
+                      <tbody id="p-tbody-iocl"></tbody>
+                    </table>
+                    <div class="a4-auto-fill"></div>
+                    <div class="a4-cl-strip"><span>IOCL CLOSING TOTAL (CL)</span><span id="p-total-iocl" class="a4-right-num">₹0.00</span></div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="a4-tier a4-tier-flex">
-              <div class="a4-grid-symmetric">
-                <div class="a4-pane a4-pane-divider">
-                  <div class="a4-pane-title emerald">
-                    <span><span class="a4-sec-tag emerald">03</span>Cash Ledger</span>
+              <div class="a4-tier a4-tier-flex">
+                <div class="a4-grid-symmetric">
+                  <div class="a4-pane a4-pane-divider">
+                    <div class="a4-pane-title emerald"><span><span class="a4-sec-tag emerald">03</span>Cash Ledger</span></div>
+                    <table class="a4-ledger-tbl">
+                      <thead><tr><th>Cash Particulars</th><th style="text-align:right;width:36%;">Amount (₹)</th></tr></thead>
+                      <tbody id="p-tbody-cash"></tbody>
+                    </table>
+                    <div class="a4-auto-fill"></div>
+                    <div class="a4-cl-strip"><span>CASH CLOSING TOTAL</span><span id="p-total-c30" class="a4-right-num">₹0.00</span></div>
                   </div>
-                  <table class="a4-ledger-tbl">
-                    <thead>
-                      <tr>
-                        <th>Cash Particulars</th>
-                        <th style="text-align:right;width:36%;">Amount (₹)</th>
-                      </tr>
-                    </thead>
-                    <tbody id="p-tbody-cash"></tbody>
-                  </table>
-                  <div class="a4-auto-fill"></div>
-                  <div class="a4-cl-strip">
-                    <span>CASH CLOSING TOTAL</span>
-                    <span id="p-total-c30" class="a4-right-num">₹0.00</span>
-                  </div>
-                </div>
-
-                <div class="a4-pane">
-                  <div class="a4-pane-title saffron">
-                    <span><span class="a4-sec-tag saffron">04</span>Station Expenses</span>
-                  </div>
-                  <table class="a4-ledger-tbl">
-                    <thead>
-                      <tr>
-                        <th>Expense Head</th>
-                        <th style="text-align:right;width:36%;">Amount (₹)</th>
-                      </tr>
-                    </thead>
-                    <tbody id="p-tbody-exp"></tbody>
-                  </table>
-                  <div class="a4-auto-fill"></div>
-                  <div class="a4-cl-strip saffron">
-                    <span>EXPENSE CLOSING TOTAL</span>
-                    <span id="p-total-f31" class="a4-right-num">₹0.00</span>
+                  <div class="a4-pane">
+                    <div class="a4-pane-title saffron"><span><span class="a4-sec-tag saffron">04</span>Station Expenses</span></div>
+                    <table class="a4-ledger-tbl">
+                      <thead><tr><th>Expense Head</th><th style="text-align:right;width:36%;">Amount (₹)</th></tr></thead>
+                      <tbody id="p-tbody-exp"></tbody>
+                    </table>
+                    <div class="a4-auto-fill"></div>
+                    <div class="a4-cl-strip saffron"><span>EXPENSE CLOSING TOTAL</span><span id="p-total-f31" class="a4-right-num">₹0.00</span></div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="a4-tier a4-tier-flex">
-              <div class="a4-grid-asymmetric">
-                <div class="a4-pane a4-pane-divider">
-                  <div class="a4-pane-title">
-                    <span><span class="a4-sec-tag">05</span>Credit &amp; Party Recoveries</span>
+              <div class="a4-tier a4-tier-flex">
+                <div class="a4-grid-asymmetric">
+                  <div class="a4-pane a4-pane-divider">
+                    <div class="a4-pane-title"><span><span class="a4-sec-tag">05</span>Credit &amp; Party Recoveries</span></div>
+                    <table class="a4-ledger-tbl">
+                      <thead><tr><th>Party Name / Credit Head</th><th style="text-align:right;width:36%;">Amount (₹)</th></tr></thead>
+                      <tbody id="p-tbody-credit"></tbody>
+                    </table>
+                    <div class="a4-auto-fill"></div>
+                    <div class="a4-cl-strip"><span>CREDIT CLOSING TOTAL</span><span id="p-total-c43" class="a4-right-num">₹0.00</span></div>
                   </div>
-                  <table class="a4-ledger-tbl">
-                    <thead>
-                      <tr>
-                        <th>Party Name / Credit Head</th>
-                        <th style="text-align:right;width:36%;">Amount (₹)</th>
-                      </tr>
-                    </thead>
-                    <tbody id="p-tbody-credit"></tbody>
-                  </table>
-                  <div class="a4-auto-fill"></div>
-                  <div class="a4-cl-strip">
-                    <span>CREDIT CLOSING TOTAL</span>
-                    <span id="p-total-c43" class="a4-right-num">₹0.00</span>
-                  </div>
-                </div>
-
-                <div class="a4-pane">
-                  <div class="a4-pane-title emerald">
-                    <span><span class="a4-sec-tag emerald">06</span>Oil / Lubricants Stock</span>
-                  </div>
-                  <table class="a4-ledger-tbl">
-                    <thead>
-                      <tr>
-                        <th>Lubricant Stock Head</th>
-                        <th style="text-align:right;width:40%;">Value (₹)</th>
-                      </tr>
-                    </thead>
-                    <tbody id="p-tbody-oil"></tbody>
-                  </table>
-                  <div class="a4-auto-fill"></div>
-                  <div class="a4-cl-strip">
-                    <span>OIL STOCK CLOSING</span>
-                    <span id="p-total-f40" class="a4-right-num">₹0.00</span>
+                  <div class="a4-pane">
+                    <div class="a4-pane-title emerald"><span><span class="a4-sec-tag emerald">06</span>Oil / Lubricants Stock</span></div>
+                    <table class="a4-ledger-tbl">
+                      <thead><tr><th>Lubricant Stock Head</th><th style="text-align:right;width:40%;">Value (₹)</th></tr></thead>
+                      <tbody id="p-tbody-oil"></tbody>
+                    </table>
+                    <div class="a4-auto-fill"></div>
+                    <div class="a4-cl-strip"><span>OIL STOCK CLOSING</span><span id="p-total-f40" class="a4-right-num">₹0.00</span></div>
                   </div>
                 </div>
               </div>
+
+              <div class="a4-tier" style="border-bottom:none;">
+                <div class="a4-pane-title">
+                  <span><span class="a4-sec-tag">07</span>Partner Capital &amp; Account Standing</span>
+                  <span>AUDIT VERIFIED</span>
+                </div>
+                <div id="p-row-partners" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));background:rgba(255,255,255,0.4);"></div>
+              </div>
             </div>
 
-            <div class="a4-tier" style="border-bottom:none;">
-              <div class="a4-pane-title">
-                <span><span class="a4-sec-tag">07</span>Partner Capital &amp; Account Standing</span>
-                <span>AUDIT VERIFIED</span>
+            <div class="a4-signatures">
+              <div class="a4-sig-cell"><div class="a4-sig-rule">Prepared By (Cashier)</div></div>
+              <div class="a4-sig-cell"><div class="a4-sig-rule">Checked By (Manager)</div></div>
+              <div class="a4-sig-cell"><div class="a4-sig-rule">Verified By (Partner)</div></div>
+              <div class="a4-sig-cell" style="background:rgba(241,247,255,0.55);padding-top:6px;">
+                <div style="font-size:5.8pt;font-weight:800;color:#0A3D91;margin-bottom:10px;letter-spacing:0.2px;">FOR M/S CHANDRA PRATIMA PETROLEUM</div>
+                <div class="a4-sig-rule">Authorized Dealer Stamp &amp; Sign</div>
               </div>
-              <div id="p-row-partners" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));background:rgba(255,255,255,0.4);"></div>
-            </div>
-          </div>
-
-          <!-- 4-Column Signature & Dealer Seal Footer -->
-          <div class="a4-signatures">
-            <div class="a4-sig-cell">
-              <div class="a4-sig-rule">Prepared By (Cashier)</div>
-            </div>
-            <div class="a4-sig-cell">
-              <div class="a4-sig-rule">Checked By (Manager)</div>
-            </div>
-            <div class="a4-sig-cell">
-              <div class="a4-sig-rule">Verified By (Partner)</div>
-            </div>
-            <div class="a4-sig-cell" style="background:rgba(241,247,255,0.55);padding-top:6px;">
-              <div style="font-size:5.8pt;font-weight:800;color:#0A3D91;margin-bottom:10px;letter-spacing:0.2px;">
-                FOR M/S CHANDRA PRATIMA PETROLEUM
-              </div>
-              <div class="a4-sig-rule">Authorized Dealer Stamp &amp; Sign</div>
             </div>
           </div>
         </div>
-      </div>
       </div>
     </div>
   </div>
 
-<!-- ====================================================================== -->
-  <!-- 5. CLEAN MODULAR APPLICATION ENGINE + FIREBASE CLOUD DATABASE          -->
   <!-- ====================================================================== -->
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signInWithCustomToken,
-      signInAnonymously,
-      onAuthStateChanged,
-      signOut,
-      updateProfile
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-    import {
-      getFirestore,
-      doc,
-      setDoc,
-      getDoc,
-      onSnapshot
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
-
+  <!-- 5. STANDALONE MODULAR ENGINE + DAILY INDEXEDDB AUTO-SAVE               -->
+  <!-- ====================================================================== -->
+  <script>
     (() => {
       'use strict';
 
-      /* --------------------------------------------------------------------
-         A. PURE-JS SHA-256 SECURITY MODULE (FOR LOCAL/OFFLINE FALLBACK)
-         -------------------------------------------------------------------- */
+      /* A. PURE-JS SHA-256 SECURITY MODULE */
       const SecurityCore = (() => {
         const SALT = 'IOCL_VANGAON_SHIELD_2026';
 
@@ -1998,50 +1673,226 @@
           const cleanPass = String(password || '');
           const digest = await hashSha256(SALT + '::' + cleanUser + '::' + cleanPass);
           if (safeEqual(digest, MASTER_DIGEST)) return true;
-
           try {
             const localUsers = JSON.parse(localStorage.getItem('iocl_dsr_v5_users') || '{}');
-            if (localUsers[cleanUser] && safeEqual(digest, localUsers[cleanUser].digest)) {
-              return true;
-            }
+            if (localUsers[cleanUser] && safeEqual(digest, localUsers[cleanUser].digest)) return true;
           } catch (_) {}
           return false;
         }
 
-        async function registerLocalAccount(fullName, email, password) {
-          const cleanUser = String(email || '').trim().toLowerCase();
-          const digest = await hashSha256(SALT + '::' + cleanUser + '::' + String(password || ''));
-          const localUsers = JSON.parse(localStorage.getItem('iocl_dsr_v5_users') || '{}');
-          localUsers[cleanUser] = { name: fullName || cleanUser, email: cleanUser, digest };
-          localStorage.setItem('iocl_dsr_v5_users', JSON.stringify(localUsers));
-        }
-
-        return { verifyLogin, registerLocalAccount };
+        return { verifyLogin };
       })();
 
-      /* --------------------------------------------------------------------
-         B. FIREBASE CLOUD DATABASE ENGINE (WORKS ACROSS DEVICES)
-         -------------------------------------------------------------------- */
-      const appId = typeof __app_id !== 'undefined' ? __app_id : 'iocl-dsr-cloud';
-      let fbApp = null;
-      let fbAuth = null;
-      let fbDb = null;
-      let unsubscribeCloud = null;
+      /* B. DAILY INDEXEDDB + LOCALSTORAGE PERSISTENCE ENGINE */
+      const KEYS = {
+        ACTIVE: 'iocl_dsr_v5_active',
+        ARCHIVE: 'iocl_dsr_v5_archive',
+        LAST_SYNC: 'iocl_dsr_v6_last_sync'
+      };
 
-      try {
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          const parsedCfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-          fbApp = initializeApp(parsedCfg);
-          fbAuth = getAuth(fbApp);
-          fbDb = getFirestore(fbApp);
+      const DailyDB = (() => {
+        const DB_NAME = 'IOCL_DSR_DailyDB';
+        const DB_VER = 1;
+        const STORE_SHEETS = 'daily_sheets';
+        const STORE_META = 'meta';
+
+        function open() {
+          if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+          return new Promise(resolve => {
+            try {
+              const req = indexedDB.open(DB_NAME, DB_VER);
+              req.onupgradeneeded = () => {
+                const db = req.result;
+                if (!db.objectStoreNames.contains(STORE_SHEETS)) db.createObjectStore(STORE_SHEETS, { keyPath: 'registerDate' });
+                if (!db.objectStoreNames.contains(STORE_META)) db.createObjectStore(STORE_META, { keyPath: 'key' });
+              };
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => resolve(null);
+            } catch (_) { resolve(null); }
+          });
         }
-      } catch (err) {
-        console.warn('Cloud initialization note:', err);
+
+        async function loadAllSheets() {
+          const db = await open();
+          if (!db) return {};
+          return new Promise(resolve => {
+            try {
+              const req = db.transaction(STORE_SHEETS, 'readonly').objectStore(STORE_SHEETS).getAll();
+              req.onsuccess = () => {
+                const map = {};
+                (req.result || []).forEach(r => { if (r && r.registerDate) map[r.registerDate] = r; });
+                resolve(map);
+              };
+              req.onerror = () => resolve({});
+            } catch (_) { resolve({}); }
+          });
+        }
+
+        async function saveSheet(rec) {
+          const db = await open();
+          if (!db || !rec || !rec.registerDate) return;
+          return new Promise(resolve => {
+            try {
+              const tx = db.transaction(STORE_SHEETS, 'readwrite');
+              tx.objectStore(STORE_SHEETS).put(rec);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (_) { resolve(false); }
+          });
+        }
+
+        async function saveAll(archive) {
+          const db = await open();
+          if (!db) return;
+          return new Promise(resolve => {
+            try {
+              const tx = db.transaction(STORE_SHEETS, 'readwrite');
+              const store = tx.objectStore(STORE_SHEETS);
+              Object.values(archive || {}).forEach(r => { if (r && r.registerDate) store.put(r); });
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (_) { resolve(false); }
+          });
+        }
+
+        async function deleteSheet(dt) {
+          const db = await open();
+          if (!db || !dt) return;
+          return new Promise(resolve => {
+            try {
+              const tx = db.transaction(STORE_SHEETS, 'readwrite');
+              tx.objectStore(STORE_SHEETS).delete(dt);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (_) { resolve(false); }
+          });
+        }
+
+        async function saveHandle(handle) {
+          const db = await open();
+          if (!db) return;
+          return new Promise(resolve => {
+            try {
+              const tx = db.transaction(STORE_META, 'readwrite');
+              const store = tx.objectStore(STORE_META);
+              if (handle) store.put({ key: 'local_gdrive_handle', handle });
+              else store.delete('local_gdrive_handle');
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            } catch (_) { resolve(); }
+          });
+        }
+
+        async function loadHandle() {
+          const db = await open();
+          if (!db) return null;
+          return new Promise(resolve => {
+            try {
+              const req = db.transaction(STORE_META, 'readonly').objectStore(STORE_META).get('local_gdrive_handle');
+              req.onsuccess = () => resolve(req.result && req.result.handle ? req.result.handle : null);
+              req.onerror = () => resolve(null);
+            } catch (_) { resolve(null); }
+          });
+        }
+
+        return { loadAllSheets, saveSheet, saveAll, deleteSheet, saveHandle, loadHandle };
+      })();
+
+      /* C. DATE & FORMAT HELPERS (LOCAL TIMEZONE SAFE) */
+      const MONTHS_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const MONTHS_TITLE = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const DAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+      function getLocalTodayIso(d = new Date()) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
       }
 
-      /* --------------------------------------------------------------------
-         C. REGISTER PRESETS & EXCEL FORMULA ENGINE
-         -------------------------------------------------------------------- */
+      function shiftIsoDate(iso, deltaDays) {
+        const p = String(iso || '').split('-').map(Number);
+        if (p.length !== 3 || p.some(n => !Number.isFinite(n))) return getLocalTodayIso();
+        const d = new Date(p[0], p[1] - 1, p[2]);
+        d.setDate(d.getDate() + deltaDays);
+        return getLocalTodayIso(d);
+      }
+
+      function fmtClock(d = new Date()) {
+        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function toNum(v) {
+        const n = parseFloat(v);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function fmtNum(v, decimals = 2) {
+        return toNum(v).toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      }
+
+      function fmtINR(v) {
+        const n = toNum(v);
+        const abs = Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (n < 0 ? '-₹' : '₹') + abs;
+      }
+
+      function fmtShortDate(iso) {
+        if (!iso || typeof iso !== 'string') return '08-11-26';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${parts[2]}-${parts[1]}-${parts[0].slice(-2)}`;
+      }
+
+      function fmtDateWithWeekday(iso) {
+        const p = String(iso || '').split('-').map(Number);
+        if (p.length !== 3 || p.some(n => !Number.isFinite(n))) return fmtShortDate(iso);
+        const wd = DAYS_SHORT[new Date(p[0], p[1] - 1, p[2]).getDay()] || '';
+        return `${fmtShortDate(iso)} (${wd})`;
+      }
+
+      function fmtRefCode(iso) {
+        if (!iso || typeof iso !== 'string') return 'DSR-08-NOV-26';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return 'DSR-' + iso;
+        const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+        return `DSR-${parts[2]}-${MONTHS_SHORT[mIdx]}-${parts[0].slice(-2)}`;
+      }
+
+      function getMonthKey(iso) {
+        return iso && iso.length >= 7 ? iso.slice(0, 7) : '2026-11';
+      }
+
+      function fmtMonthLabel(mk) {
+        const p = String(mk || '').split('-');
+        if (p.length !== 2) return mk;
+        const mIdx = Math.max(0, Math.min(11, parseInt(p[1], 10) - 1));
+        return `${MONTHS_TITLE[mIdx]} ${p[0]}`;
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function createBlankRecord(dt) {
+        return {
+          registerDate: dt || getLocalTodayIso(),
+          msQty: 0, msRate: 112.50, hsdQty: 0, hsdRate: 99.09,
+          oilSale: 0, recoveryInflow: 0, syncRecovery: true, extraInflows: [],
+          phonePe: 0, paytm: 0, acOpening: 0, bankTransactions: [],
+          sbiBalance: 0, ioclOpening: 0, ioclCredits: 0, ioclDebits: 0,
+          openingCash: 0, cashOutflows: [], openingExpense: 0, expenses: [],
+          creditGivenToday: 0, useCreditParties: false, creditParties: [],
+          openingCredit: 0, creditRecoveries: [], openingOil: 0,
+          partners: [
+            { name: 'Sanjay Bhai', amount: 1074560 },
+            { name: 'Dhiru Bhai', amount: 465625 }
+          ]
+        };
+      }
+
       const REGISTER_PRESETS = {
         '08-NOV': {
           registerDate: '2026-11-08',
@@ -2063,84 +1914,35 @@
             { name: 'Dhiru Bhai', amount: 465625 }
           ]
         },
-        'BLANK': {
-          registerDate: new Date().toISOString().slice(0, 10),
-          msQty: 0, msRate: 112.50, hsdQty: 0, hsdRate: 99.09,
-          oilSale: 0, recoveryInflow: 0, syncRecovery: true, extraInflows: [],
-          phonePe: 0, paytm: 0, acOpening: 0, bankTransactions: [],
-          sbiBalance: 0, ioclOpening: 0, ioclCredits: 0, ioclDebits: 0,
-          openingCash: 0, cashOutflows: [], openingExpense: 0, expenses: [],
-          creditGivenToday: 0, useCreditParties: false, creditParties: [],
-          openingCredit: 0, creditRecoveries: [], openingOil: 0,
-          partners: [
-            { name: 'Sanjay Bhai', amount: 1074560 },
-            { name: 'Dhiru Bhai', amount: 465625 }
-          ]
-        }
+        'BLANK': createBlankRecord()
       };
 
-      const KEYS = {
-        ACTIVE: 'iocl_dsr_v5_active',
-        ARCHIVE: 'iocl_dsr_v5_archive'
-      };
+      function normalizeRecord(raw, fallbackDate) {
+        const base = createBlankRecord((raw && raw.registerDate) || fallbackDate);
+        if (!raw || typeof raw !== 'object') return base;
+        return Object.assign(base, raw, {
+          registerDate: raw.registerDate || base.registerDate,
+          extraInflows: Array.isArray(raw.extraInflows) ? raw.extraInflows : [],
+          bankTransactions: Array.isArray(raw.bankTransactions) ? raw.bankTransactions : [],
+          cashOutflows: Array.isArray(raw.cashOutflows) ? raw.cashOutflows : [],
+          expenses: Array.isArray(raw.expenses) ? raw.expenses : [],
+          creditParties: Array.isArray(raw.creditParties) ? raw.creditParties : [],
+          creditRecoveries: Array.isArray(raw.creditRecoveries) ? raw.creditRecoveries : [],
+          partners: Array.isArray(raw.partners) ? raw.partners : base.partners
+        });
+      }
+
       let localGDriveFileHandle = null;
+      let pendingReconnectHandle = null;
 
       const appStore = {
         current: structuredClone(REGISTER_PRESETS['08-NOV']),
         archive: {},
+        selectedMonth: '',
         unlocked: false,
         failedCount: 0,
         lockoutUntil: 0
       };
-
-      /* --------------------------------------------------------------------
-         D. UTILITY, FORMATTING, CALCULATION & EXPORT HELPERS
-         -------------------------------------------------------------------- */
-      function toNum(v) {
-        const n = parseFloat(v);
-        return Number.isFinite(n) ? n : 0;
-      }
-
-      function fmtNum(v, decimals = 2) {
-        return toNum(v).toLocaleString('en-IN', {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals
-        });
-      }
-
-      function fmtINR(v) {
-        const n = toNum(v);
-        const abs = Math.abs(n).toLocaleString('en-IN', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
-        return (n < 0 ? '-₹' : '₹') + abs;
-      }
-
-      function fmtShortDate(iso) {
-        if (!iso || typeof iso !== 'string') return '08-11-26';
-        const parts = iso.split('-');
-        if (parts.length !== 3) return iso;
-        return `${parts[2]}-${parts[1]}-${parts[0].slice(-2)}`;
-      }
-
-      function fmtRefCode(iso) {
-        if (!iso || typeof iso !== 'string') return 'DSR-08-NOV-26';
-        const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-        const parts = iso.split('-');
-        if (parts.length !== 3) return 'DSR-' + iso;
-        const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
-        return `DSR-${parts[2]}-${months[mIdx]}-${parts[0].slice(-2)}`;
-      }
-
-      function esc(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
 
       function notify(msg, tone = 'cyan') {
         const stack = document.getElementById('toast-stack');
@@ -2234,55 +2036,201 @@
         };
       }
 
-      function saveArchiveLocally() {
+      function hasDailyActivity(rec) {
+        if (!rec) return false;
+        if (
+          toNum(rec.msQty) || toNum(rec.hsdQty) || toNum(rec.oilSale) ||
+          toNum(rec.recoveryInflow) || toNum(rec.phonePe) || toNum(rec.paytm) ||
+          toNum(rec.ioclCredits) || toNum(rec.ioclDebits) || toNum(rec.creditGivenToday)
+        ) return true;
+        const anyItem = arr => Array.isArray(arr) && arr.some(x => toNum(x.amount) || (x.label || x.party || '').trim());
+        return anyItem(rec.extraInflows) || anyItem(rec.bankTransactions) || anyItem(rec.cashOutflows) ||
+          anyItem(rec.expenses) || anyItem(rec.creditParties) || anyItem(rec.creditRecoveries);
+      }
+
+      function findPreviousSavedDate(targetDate) {
+        const prev = Object.keys(appStore.archive).filter(dt => dt < targetDate).sort();
+        return prev.length ? prev[prev.length - 1] : null;
+      }
+
+      function getAdjacentSavedDate(currentDate, dir) {
+        const sorted = Object.keys(appStore.archive).filter(Boolean).sort();
+        if (!sorted.length) return null;
+        const idx = sorted.indexOf(currentDate);
+        if (idx === -1) {
+          if (dir === -1) {
+            const p = sorted.filter(d => d < currentDate);
+            return p.length ? p[p.length - 1] : null;
+          }
+          const n = sorted.filter(d => d > currentDate);
+          return n.length ? n[0] : null;
+        }
+        const t = idx + dir;
+        return t >= 0 && t < sorted.length ? sorted[t] : null;
+      }
+
+      function applyRolloverToRecord(target, prevRecord, carryRates = false) {
+        if (!prevRecord || !target) return target;
+        const c = calculateLedger(prevRecord);
+        const next = Object.assign({}, target, {
+          acOpening: Number(c.acCl.toFixed(2)),
+          sbiBalance: Number(c.sbiBal.toFixed(2)),
+          ioclOpening: Number(c.ioclCl.toFixed(2)),
+          openingCash: Number(c.cashClC30.toFixed(2)),
+          openingExpense: Number(c.expClF31.toFixed(2)),
+          openingCredit: Number(c.creditClC43.toFixed(2)),
+          openingOil: Number(c.oilClF40.toFixed(2)),
+          partners: Array.isArray(prevRecord.partners) ? structuredClone(prevRecord.partners) : target.partners
+        });
+        if (carryRates) {
+          if (toNum(prevRecord.msRate) > 0) next.msRate = toNum(prevRecord.msRate);
+          if (toNum(prevRecord.hsdRate) > 0) next.hsdRate = toNum(prevRecord.hsdRate);
+        }
+        return next;
+      }
+
+      function rolloverClosingToOpening(prevRecord, carryRates = false) {
+        if (!prevRecord) return false;
+        appStore.current = applyRolloverToRecord(appStore.current, prevRecord, carryRates);
+        return true;
+      }
+
+      function hasZeroOpeningBalances(rec) {
+        if (!rec) return true;
+        return (
+          Math.abs(toNum(rec.acOpening)) < 0.005 &&
+          Math.abs(toNum(rec.ioclOpening)) < 0.005 &&
+          Math.abs(toNum(rec.openingCash)) < 0.005 &&
+          Math.abs(toNum(rec.openingExpense)) < 0.005 &&
+          Math.abs(toNum(rec.openingCredit)) < 0.005 &&
+          Math.abs(toNum(rec.openingOil)) < 0.005
+        );
+      }
+
+      function hasNonZeroClosingBalances(rec) {
+        if (!rec) return false;
+        const c = calculateLedger(rec);
+        return (
+          Math.abs(c.acCl) >= 0.005 ||
+          Math.abs(c.ioclCl) >= 0.005 ||
+          Math.abs(c.cashClC30) >= 0.005 ||
+          Math.abs(c.expClF31) >= 0.005 ||
+          Math.abs(c.creditClC43) >= 0.005 ||
+          Math.abs(c.oilClF40) >= 0.005
+        );
+      }
+
+      function openingsDiffer(a, b) {
+        if (
+          Math.abs(toNum(a.acOpening) - toNum(b.acOpening)) >= 0.005 ||
+          Math.abs(toNum(a.sbiBalance) - toNum(b.sbiBalance)) >= 0.005 ||
+          Math.abs(toNum(a.ioclOpening) - toNum(b.ioclOpening)) >= 0.005 ||
+          Math.abs(toNum(a.openingCash) - toNum(b.openingCash)) >= 0.005 ||
+          Math.abs(toNum(a.openingExpense) - toNum(b.openingExpense)) >= 0.005 ||
+          Math.abs(toNum(a.openingCredit) - toNum(b.openingCredit)) >= 0.005 ||
+          Math.abs(toNum(a.openingOil) - toNum(b.openingOil)) >= 0.005
+        ) return true;
+        return JSON.stringify(a.partners || []) !== JSON.stringify(b.partners || []);
+      }
+
+      function cascadeClosingForward(fromDate) {
+        if (!fromDate || !appStore.archive[fromDate]) return [];
+        const afterDates = Object.keys(appStore.archive).filter(dt => dt > fromDate).sort();
+        if (!afterDates.length) return [];
+        const updated = [];
+        let prevRec = appStore.archive[fromDate];
+        const nowIso = new Date().toISOString();
+        afterDates.forEach(dt => {
+          const existing = appStore.archive[dt];
+          if (!existing) return;
+          const rolled = applyRolloverToRecord(existing, prevRec, false);
+          if (openingsDiffer(existing, rolled)) {
+            rolled.updatedAt = nowIso;
+            appStore.archive[dt] = rolled;
+            DailyDB.saveSheet(rolled);
+            updated.push(dt);
+            prevRec = rolled;
+          } else {
+            prevRec = existing;
+          }
+        });
+        return updated;
+      }
+
+      function autoHealOpeningIfZero(targetDate) {
+        const existing = appStore.archive[targetDate];
+        if (!existing || !hasZeroOpeningBalances(existing)) return null;
+        const earlierDates = Object.keys(appStore.archive).filter(dt => dt < targetDate).sort().reverse();
+        const sourceDt = earlierDates.find(dt => hasNonZeroClosingBalances(appStore.archive[dt])) || null;
+        if (!sourceDt) return null;
+        cascadeClosingForward(sourceDt);
+        return sourceDt;
+      }
+
+      function saveArchiveLocally(forceAddToArchive = true) {
         try {
-          if (appStore.current && appStore.current.registerDate) {
+          const nowIso = new Date().toISOString();
+          appStore.current.updatedAt = nowIso;
+          if (forceAddToArchive && appStore.current.registerDate) {
             appStore.archive[appStore.current.registerDate] = structuredClone(appStore.current);
+            DailyDB.saveSheet(appStore.archive[appStore.current.registerDate]);
+            cascadeClosingForward(appStore.current.registerDate);
           }
           localStorage.setItem(KEYS.ACTIVE, JSON.stringify(appStore.current));
           localStorage.setItem(KEYS.ARCHIVE, JSON.stringify(appStore.archive));
-          renderTimelineDates();
+          localStorage.setItem(KEYS.LAST_SYNC, nowIso);
+
+          const clk = fmtClock();
+          const autoEl = document.getElementById('ui-daily-autosave-time');
+          if (autoEl) autoEl.textContent = `Daily Auto-Saved ${clk}`;
+          if (!localGDriveFileHandle) {
+            const st = document.getElementById('ui-sync-status');
+            if (st) st.textContent = `Daily Auto-Saved (${clk}) ✓`;
+          }
+          renderSavedDateControls();
         } catch (e) {
           console.warn('Local save warning:', e);
         }
       }
 
-      function buildLockedExportHtml() {
+      function buildCleanExportHtml() {
         const clone = document.documentElement.cloneNode(true);
+        // Strip browser extension injected nodes or runtime tailwind style duplicates
+        clone.querySelectorAll('#volume-booster-visusalizer, [id^="grammarly"], [data-extension]').forEach(n => n.remove());
         const gate = clone.querySelector('#security-gate');
         const work = clone.querySelector('#workspace-root');
         const a4 = clone.querySelector('#a4-preview-root');
-
         if (gate) { gate.setAttribute('style', 'display: flex;'); gate.classList.remove('hidden'); }
         if (work) { work.setAttribute('style', 'display: none;'); work.classList.add('hidden'); }
         if (a4) { a4.setAttribute('style', 'display: none;'); a4.classList.add('hidden'); }
-
         const u = clone.querySelector('#gate-userid');
         const p = clone.querySelector('#gate-password');
         if (u) u.setAttribute('value', '');
         if (p) p.setAttribute('value', '');
-
+        const toast = clone.querySelector('#toast-stack');
+        if (toast) toast.innerHTML = '';
         return '<!DOCTYPE html>\n' + clone.outerHTML;
-      }
-
-      /* --------------------------------------------------------------------
-         E. SEAMLESS FIREBASE CLOUD DATABASE (REPLACES G-DRIVE API)
-         -------------------------------------------------------------------- */
-      function getUserVaultDocRef(uid) {
-        if (!fbDb || !uid) return null;
-        return doc(fbDb, 'artifacts', appId, 'users', uid, 'dsr_data', 'vault');
       }
 
       function updateLocalGDriveUI(fileName = '') {
         const labelEl = document.getElementById('ui-cloud-account-email');
         const syncEl = document.getElementById('ui-sync-status');
+        const reconBtn = document.getElementById('btn-reconnect-gdrive');
+        const reconLbl = document.getElementById('ui-reconnect-label');
         if (localGDriveFileHandle) {
           const name = fileName || localGDriveFileHandle.name || 'IOCL_Daily_Sale_Register_DB.json';
           if (labelEl) labelEl.textContent = `Local G-Drive: ${name} ✓`;
           if (syncEl) syncEl.textContent = 'Local G-Drive Auto-Save Active';
+          reconBtn?.classList.add('hidden');
         } else {
-          if (labelEl) labelEl.textContent = 'Local Auto-Save Active';
-          if (syncEl) syncEl.textContent = 'Local Browser Auto-Save Active';
+          if (labelEl) labelEl.textContent = 'Daily Auto-Save Active (Local + DB)';
+          if (syncEl) syncEl.textContent = 'Daily Auto-Save Active';
+          if (pendingReconnectHandle && reconBtn && reconLbl) {
+            reconLbl.textContent = `↻ Reconnect ${pendingReconnectHandle.name}`;
+            reconBtn.classList.remove('hidden');
+          } else {
+            reconBtn?.classList.add('hidden');
+          }
         }
       }
 
@@ -2294,12 +2242,14 @@
           const writable = await localGDriveFileHandle.createWritable();
           await writable.write(JSON.stringify({ updatedAt: new Date().toISOString(), archive: appStore.archive }, null, 2));
           await writable.close();
-          if (syncEl) syncEl.textContent = `Local G-Drive Saved (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}) ✓`;
+          const clk = fmtClock();
+          if (syncEl) syncEl.textContent = `Local G-Drive Saved (${clk}) ✓`;
+          const autoEl = document.getElementById('ui-daily-autosave-time');
+          if (autoEl) autoEl.textContent = `Daily Auto-Saved ${clk}`;
           if (showToast) notify(`Saved directly to ${localGDriveFileHandle.name}!`, 'emerald');
           return true;
         } catch (err) {
-          console.warn('Local G-Drive write warning:', err);
-          if (syncEl) syncEl.textContent = 'Local G-Drive Write Failed';
+          if (syncEl) syncEl.textContent = 'Daily Auto-Save Active (Local + DB)';
           if (showToast) notify('Could not write to local file. Use Export Backup instead.', 'orange');
           return false;
         }
@@ -2308,7 +2258,7 @@
       async function linkLocalGDriveFile() {
         if (!('showSaveFilePicker' in window)) {
           document.getElementById('btn-export-json')?.click();
-          notify('Direct folder link is supported in Chrome/Edge on PC. Downloaded JSON backup instead.', 'cyan');
+          notify('Direct folder link works in Chrome/Edge on PC. Downloaded JSON backup instead.', 'cyan');
           return;
         }
         try {
@@ -2316,12 +2266,12 @@
             suggestedName: 'IOCL_Daily_Sale_Register_DB.json',
             types: [{ description: 'JSON Database File', accept: { 'application/json': ['.json'] } }]
           });
+          pendingReconnectHandle = null;
+          await DailyDB.saveHandle(localGDriveFileHandle);
           updateLocalGDriveUI(localGDriveFileHandle.name);
           await writeLocalGDriveFile(true);
         } catch (err) {
-          if (err && err.name !== 'AbortError') {
-            notify('Could not link local G-Drive file.', 'orange');
-          }
+          if (err && err.name !== 'AbortError') notify('Could not link local G-Drive file.', 'orange');
         }
       }
 
@@ -2337,176 +2287,118 @@
           });
           if (!handle) return;
           const perm = await handle.requestPermission({ mode: 'readwrite' });
-          localGDriveFileHandle = perm === 'granted' ? handle : null;
+          if (perm === 'granted') {
+            localGDriveFileHandle = handle;
+            pendingReconnectHandle = null;
+            await DailyDB.saveHandle(handle);
+          }
           const file = await handle.getFile();
-          const text = await file.text();
-          const parsed = JSON.parse(text);
+          const parsed = JSON.parse(await file.text());
           const imported = parsed.archive || parsed;
           if (imported && typeof imported === 'object') {
-            appStore.archive = Object.assign({}, appStore.archive, imported);
+            Object.entries(imported).forEach(([dt, rec]) => {
+              if (dt && rec && typeof rec === 'object') appStore.archive[dt] = normalizeRecord(rec, dt);
+            });
             const dates = Object.keys(appStore.archive).sort();
             const curDt = appStore.current.registerDate;
-            if (imported[curDt]) {
-              appStore.current = structuredClone(imported[curDt]);
-            } else if (dates.length > 0) {
-              appStore.current = structuredClone(appStore.archive[dates[dates.length - 1]]);
-            }
-            saveArchiveLocally();
+            if (imported[curDt]) appStore.current = structuredClone(appStore.archive[curDt]);
+            else if (dates.length) appStore.current = structuredClone(appStore.archive[dates[dates.length - 1]]);
+            saveArchiveLocally(true);
+            DailyDB.saveAll(appStore.archive);
             hydrateAllInputs();
-            renderTimelineDates();
             updateLocalGDriveUI(handle.name);
             notify(`Loaded & linked ${handle.name} (${Object.keys(imported).length} dates)!`, 'emerald');
           }
         } catch (err) {
-          if (err && err.name !== 'AbortError') {
-            notify('Could not open local G-Drive file.', 'orange');
-          }
+          if (err && err.name !== 'AbortError') notify('Could not open local G-Drive file.', 'orange');
         }
       }
 
-      async function saveToCloudVault() {
-        if (!fbDb || !fbAuth || !fbAuth.currentUser) return;
-        const uid = fbAuth.currentUser.uid;
-        const ref = getUserVaultDocRef(uid);
-        if (!ref) return;
+      async function reconnectPersistedGDrive() {
+        if (!pendingReconnectHandle) return;
         try {
-          await setDoc(ref, {
-            updatedAt: Date.now(),
-            archiveJson: JSON.stringify(appStore.archive)
-          }, { merge: true });
-          const st = document.getElementById('ui-sync-status');
-          if (st) st.textContent = 'Cloud Database Auto-Saved ✓';
-        } catch (err) {
-          console.warn('Cloud save warning:', err);
-        }
-      }
-
-      async function loadFromCloudVault(uid) {
-        if (!fbDb || !fbAuth || !uid) return false;
-        const ref = getUserVaultDocRef(uid);
-        if (!ref) return false;
-        try {
-          const snap = await getDoc(ref);
-          if (snap.exists()) {
-            const payload = snap.data();
-            if (payload && payload.archiveJson) {
-              const cloudArchive = JSON.parse(payload.archiveJson);
-              if (cloudArchive && typeof cloudArchive === 'object' && Object.keys(cloudArchive).length > 0) {
-                appStore.archive = Object.assign({}, appStore.archive, cloudArchive);
-                const sorted = Object.keys(appStore.archive).sort();
-                const latest = sorted[sorted.length - 1];
-                if (latest && appStore.archive[latest]) {
-                  appStore.current = structuredClone(appStore.archive[latest]);
-                }
-                saveArchiveLocally();
-                hydrateAllInputs();
-                renderTimelineDates();
-                return true;
-              }
-            }
+          const perm = await pendingReconnectHandle.requestPermission({ mode: 'readwrite' });
+          if (perm === 'granted') {
+            localGDriveFileHandle = pendingReconnectHandle;
+            pendingReconnectHandle = null;
+            updateLocalGDriveUI(localGDriveFileHandle.name);
+            await writeLocalGDriveFile(true);
+          } else {
+            notify('Permission was not granted for the local file.', 'orange');
           }
-          await saveToCloudVault();
-        } catch (err) {
-          console.warn('Cloud load warning:', err);
-        }
-        return false;
-      }
-
-      function attachCloudListener(uid) {
-        if (unsubscribeCloud) {
-          unsubscribeCloud();
-          unsubscribeCloud = null;
-        }
-        if (!fbDb || !fbAuth || !uid) return;
-        const ref = getUserVaultDocRef(uid);
-        if (!ref) return;
-        unsubscribeCloud = onSnapshot(ref, snap => {
-          if (!snap.exists()) return;
-          const payload = snap.data();
-          if (payload && payload.archiveJson) {
-            try {
-              const remote = JSON.parse(payload.archiveJson);
-              if (remote && Object.keys(remote).length > 0) {
-                appStore.archive = Object.assign({}, appStore.archive, remote);
-                renderTimelineDates();
-              }
-            } catch (_) {}
-          }
-        }, err => {
-          console.warn('Realtime listener error:', err);
-        });
-      }
-
-      function updateSignedInUserUI(user) {
-        const emailLabel = document.getElementById('ui-cloud-account-email');
-        if (user && !user.isAnonymous) {
-          const label = user.email || user.displayName || 'User Account';
-          if (emailLabel) emailLabel.textContent = `Signed in as ${label}`;
-        } else {
-          if (emailLabel) emailLabel.textContent = 'Signed in automatically (Local mode)';
+        } catch (_) {
+          notify('Could not reconnect local file. Use Link Local G-Drive File.', 'orange');
         }
       }
 
-      /* --------------------------------------------------------------------
-         F. STATE MANAGEMENT & UI UPDATES
-         -------------------------------------------------------------------- */
-      function loadArchiveLocally() {
-        try {
-          const rawArch = localStorage.getItem(KEYS.ARCHIVE);
-          if (rawArch) appStore.archive = JSON.parse(rawArch) || {};
-          const rawAct = localStorage.getItem(KEYS.ACTIVE);
-          if (rawAct) {
-            appStore.current = Object.assign(structuredClone(REGISTER_PRESETS['08-NOV']), JSON.parse(rawAct));
-          }
-          if (appStore.current.registerDate && !appStore.archive[appStore.current.registerDate]) {
-            appStore.archive[appStore.current.registerDate] = structuredClone(appStore.current);
-          }
-        } catch (e) {
-          console.warn('Load warning:', e);
-        }
-        renderTimelineDates();
-      }
-
-      function shiftIsoDate(iso, deltaDays) {
-        const d = new Date(iso + 'T00:00:00');
-        if (isNaN(d.getTime())) return new Date().toISOString().slice(0, 10);
-        d.setDate(d.getDate() + deltaDays);
-        return d.toISOString().slice(0, 10);
-      }
-
-      function rolloverClosingToOpening(prevRecord) {
-        if (!prevRecord) return false;
-        const c = calculateLedger(prevRecord);
-        appStore.current.acOpening = Number(c.acCl.toFixed(2));
-        appStore.current.sbiBalance = Number(c.sbiBal.toFixed(2));
-        appStore.current.ioclOpening = Number(c.ioclCl.toFixed(2));
-        appStore.current.openingCash = Number(c.cashClC30.toFixed(2));
-        appStore.current.openingExpense = Number(c.expClF31.toFixed(2));
-        appStore.current.openingCredit = Number(c.creditClC43.toFixed(2));
-        appStore.current.openingOil = Number(c.oilClF40.toFixed(2));
-        if (Array.isArray(prevRecord.partners)) {
-          appStore.current.partners = structuredClone(prevRecord.partners);
-        }
-        return true;
-      }
-
-      function renderTimelineDates() {
-        const listEl = document.getElementById('ui-saved-dates-list');
+      /* D. COMPACT SINGLE-ROW SAVED DATES SELECTOR (REPLACES 26-BUTTON WALL) */
+      function renderSavedDateControls() {
         const countEl = document.getElementById('ui-saved-count');
-        if (!listEl) return;
-        const dates = Object.keys(appStore.archive).sort();
-        if (countEl) countEl.textContent = `${dates.length} ${dates.length === 1 ? 'Date' : 'Dates'}`;
-        if (!dates.length) {
-          listEl.innerHTML = '<span class="text-[11px] text-slate-400 italic">No saved dates yet.</span>';
-          return;
+        const monthSel = document.getElementById('ui-saved-month-select');
+        const dateSel = document.getElementById('ui-saved-date-select');
+        const prevBtn = document.getElementById('btn-saved-prev');
+        const nextBtn = document.getElementById('btn-saved-next');
+        const delBtn = document.getElementById('btn-delete-saved-date');
+        const confirmBox = document.getElementById('box-confirm-del-date');
+        const draftBadge = document.getElementById('ui-draft-badge');
+
+        const allDatesDesc = Object.keys(appStore.archive).filter(Boolean).sort().reverse();
+        const total = allDatesDesc.length;
+        if (countEl) countEl.textContent = `${total} ${total === 1 ? 'Date' : 'Dates'}`;
+
+        const curDt = appStore.current.registerDate;
+        const isSaved = Boolean(appStore.archive[curDt]);
+        if (draftBadge) draftBadge.classList.toggle('hidden', isSaved);
+
+        // Group dates by YYYY-MM
+        const monthMap = new Map();
+        allDatesDesc.forEach(dt => {
+          const mk = getMonthKey(dt);
+          if (!monthMap.has(mk)) monthMap.set(mk, []);
+          monthMap.get(mk).push(dt);
+        });
+        const monthKeys = Array.from(monthMap.keys()).sort().reverse();
+
+        let activeMonth = appStore.selectedMonth;
+        if (activeMonth !== 'ALL' && (!activeMonth || !monthMap.has(activeMonth))) {
+          const curMk = getMonthKey(curDt);
+          activeMonth = monthMap.has(curMk) ? curMk : (monthKeys[0] || 'ALL');
+          appStore.selectedMonth = activeMonth;
         }
-        listEl.innerHTML = dates.map(dt => {
-          const active = dt === appStore.current.registerDate;
-          const cls = active
-            ? 'bg-orange-500/30 border-orange-400 text-white font-bold'
-            : 'bg-white/[0.05] border-white/15 text-slate-300 hover:bg-white/15 hover:text-white';
-          return `<button type="button" data-pick-date="${esc(dt)}" class="px-2.5 py-1 rounded-lg border text-[11px] mono-num transition cursor-pointer ${cls}">${esc(fmtShortDate(dt))}</button>`;
-        }).join('');
+
+        if (monthSel) {
+          monthSel.innerHTML =
+            monthKeys.map(mk => `<option value="${esc(mk)}" ${mk === activeMonth ? 'selected' : ''}>${esc(fmtMonthLabel(mk))} (${monthMap.get(mk).length})</option>`).join('') +
+            `<option value="ALL" ${activeMonth === 'ALL' ? 'selected' : ''}>All Months (${total})</option>`;
+        }
+
+        const visibleDates = activeMonth === 'ALL' ? allDatesDesc : (monthMap.get(activeMonth) || []);
+        if (dateSel) {
+          let html = '';
+          if (!isSaved || !visibleDates.includes(curDt)) {
+            html += `<option value="" selected disabled>${esc(fmtDateWithWeekday(curDt))} (Current)</option>`;
+          }
+          html += visibleDates.map(dt =>
+            `<option value="${esc(dt)}" ${dt === curDt ? 'selected' : ''}>${esc(fmtDateWithWeekday(dt))}</option>`
+          ).join('');
+          dateSel.innerHTML = html;
+        }
+
+        const prevDt = getAdjacentSavedDate(curDt, -1);
+        const nextDt = getAdjacentSavedDate(curDt, 1);
+        if (prevBtn) {
+          prevBtn.disabled = !prevDt;
+          prevBtn.title = prevDt ? `Open ${fmtShortDate(prevDt)}` : 'No older saved sheet';
+        }
+        if (nextBtn) {
+          nextBtn.disabled = !nextDt;
+          nextBtn.title = nextDt ? `Open ${fmtShortDate(nextDt)}` : 'No newer saved sheet';
+        }
+
+        if (delBtn && confirmBox) {
+          confirmBox.classList.add('hidden');
+          delBtn.classList.toggle('hidden', !(isSaved && total > 1));
+        }
       }
 
       function renderDynamicLists() {
@@ -2669,7 +2561,7 @@
         document.getElementById('out-f39-less').textContent = '- ' + fmtINR(c.oilSale);
         document.getElementById('out-f40-cl').textContent = fmtINR(c.oilClF40);
 
-        // A4 Liquid Glass PDF Sheet Population
+        // A4 Sheet Population
         document.getElementById('p-date').textContent = shortDt;
         document.getElementById('p-ref').textContent = 'DOC: IOCL-' + fmtRefCode(rec.registerDate);
         document.getElementById('p-kpi-e10').textContent = fmtINR(c.grossSaleE10);
@@ -2762,7 +2654,7 @@
 
       function hydrateAllInputs() {
         const r = appStore.current;
-        document.getElementById('reg-date-picker').value = r.registerDate || '2026-11-08';
+        document.getElementById('reg-date-picker').value = r.registerDate || getLocalTodayIso();
         document.getElementById('inp-ms-qty').value = r.msQty || '';
         document.getElementById('inp-ms-rate').value = r.msRate || '';
         document.getElementById('inp-hsd-qty').value = r.hsdQty || '';
@@ -2788,17 +2680,51 @@
 
         renderDynamicLists();
         refreshUIAndPrint();
+        renderSavedDateControls();
       }
 
       let syncTimer = null;
+      let hasPendingFlush = false;
       function commitChange() {
+        hasPendingFlush = true;
         refreshUIAndPrint();
-        saveArchiveLocally();
+        saveArchiveLocally(true);
+        hasPendingFlush = false;
         clearTimeout(syncTimer);
         syncTimer = setTimeout(() => {
           writeLocalGDriveFile(false).catch(() => {});
-          saveToCloudVault().catch(() => {});
-        }, 800);
+        }, 700);
+      }
+
+      function openDateSheet(dt, autoSaveIfNew = false) {
+        if (!dt) return;
+        const cur = appStore.current;
+        if (cur.registerDate && (appStore.archive[cur.registerDate] || hasDailyActivity(cur))) {
+          saveArchiveLocally(true);
+        }
+        appStore.selectedMonth = getMonthKey(dt);
+        if (appStore.archive[dt]) {
+          const healedFrom = autoHealOpeningIfZero(dt);
+          appStore.current = structuredClone(appStore.archive[dt]);
+          hydrateAllInputs();
+          saveArchiveLocally(false);
+          if (healedFrom) {
+            notify(`Loaded ${fmtShortDate(dt)} & synced Opening Balances from ${fmtShortDate(healedFrom)} CL!`, 'emerald');
+          } else {
+            notify(`Loaded saved register for ${fmtShortDate(dt)}`, 'cyan');
+          }
+          return;
+        }
+        const prevDt = findPreviousSavedDate(dt);
+        if (prevDt) autoHealOpeningIfZero(prevDt);
+        appStore.current = createBlankRecord(dt);
+        if (prevDt && rolloverClosingToOpening(appStore.archive[prevDt], true)) {
+          notify(`Opened ${fmtShortDate(dt)} with ${fmtShortDate(prevDt)} CL Balances!`, 'emerald');
+        } else {
+          notify(`Opened new register sheet for ${fmtShortDate(dt)}`, 'cyan');
+        }
+        hydrateAllInputs();
+        saveArchiveLocally(autoSaveIfNew);
       }
 
       function setUnlockedState(unlocked) {
@@ -2806,7 +2732,6 @@
         const gate = document.getElementById('security-gate');
         const work = document.getElementById('workspace-root');
         const a4 = document.getElementById('a4-preview-root');
-
         if (!unlocked) {
           if (gate) { gate.style.display = 'flex'; gate.classList.remove('hidden'); }
           if (work) { work.style.display = 'none'; work.classList.add('hidden'); }
@@ -2827,10 +2752,7 @@
         const errBox = document.getElementById('gate-error-alert');
 
         if (!uid || !pwd) {
-          if (errBox) {
-            errBox.textContent = 'Please enter your User ID and Password.';
-            errBox.classList.remove('hidden');
-          }
+          if (errBox) { errBox.textContent = 'Please enter your User ID and Password.'; errBox.classList.remove('hidden'); }
           return;
         }
 
@@ -2839,13 +2761,42 @@
           appStore.failedCount = 0;
           errBox?.classList.add('hidden');
           setUnlockedState(true);
-          notify(`Welcome back, ${uid}! Daily Sale Register unlocked.`, 'emerald');
+          const todayIso = getLocalTodayIso();
+          const yesterdayIso = shiftIsoDate(todayIso, -1);
+          if (appStore.archive[todayIso]) {
+            const healedFrom = autoHealOpeningIfZero(todayIso);
+            appStore.current = structuredClone(appStore.archive[todayIso]);
+            appStore.selectedMonth = getMonthKey(todayIso);
+            hydrateAllInputs();
+            if (healedFrom) {
+              saveArchiveLocally(false);
+              notify(`Welcome back, ${uid}! Synced today's opening balances from ${fmtShortDate(healedFrom)} CL.`, 'emerald');
+            } else {
+              notify(`Welcome back, ${uid}! Loaded today's sheet (${fmtShortDate(todayIso)}).`, 'emerald');
+            }
+          } else if (appStore.archive[yesterdayIso]) {
+            autoHealOpeningIfZero(yesterdayIso);
+            appStore.current = createBlankRecord(todayIso);
+            rolloverClosingToOpening(appStore.archive[yesterdayIso], true);
+            appStore.selectedMonth = getMonthKey(todayIso);
+            hydrateAllInputs();
+            saveArchiveLocally(false);
+            notify(`Welcome back, ${uid}! Opened today (${fmtShortDate(todayIso)}) with yesterday's CL balances.`, 'emerald');
+          } else {
+            const curDt = appStore.current.registerDate;
+            const healedFrom = curDt && appStore.archive[curDt] ? autoHealOpeningIfZero(curDt) : null;
+            if (healedFrom) {
+              appStore.current = structuredClone(appStore.archive[curDt]);
+              hydrateAllInputs();
+              saveArchiveLocally(false);
+              notify(`Welcome back, ${uid}! Synced ${fmtShortDate(curDt)} opening balances from ${fmtShortDate(healedFrom)} CL.`, 'emerald');
+            } else {
+              notify(`Welcome back, ${uid}! Daily Sale Register unlocked.`, 'emerald');
+            }
+          }
         } else {
           appStore.failedCount += 1;
-          if (errBox) {
-            errBox.textContent = `Invalid User ID or Password (Attempt ${appStore.failedCount}/3).`;
-            errBox.classList.remove('hidden');
-          }
+          if (errBox) { errBox.textContent = `Invalid User ID or Password (Attempt ${appStore.failedCount}/3).`; errBox.classList.remove('hidden'); }
           if (appStore.failedCount >= 3) {
             appStore.lockoutUntil = Date.now() + 60000;
             appStore.failedCount = 0;
@@ -2872,18 +2823,17 @@
         document.getElementById('btn-gate-unlock')?.addEventListener('click', attemptGateLogin);
         ['gate-userid', 'gate-password'].forEach(id => {
           document.getElementById(id)?.addEventListener('keydown', e => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              attemptGateLogin();
-            }
+            if (e.key === 'Enter') { e.preventDefault(); attemptGateLogin(); }
           });
         });
         document.getElementById('btn-gate-eye')?.addEventListener('click', () => {
           const p = document.getElementById('gate-password');
           if (p) p.type = p.type === 'password' ? 'text' : 'password';
         });
+
         document.getElementById('btn-top-lock')?.addEventListener('click', () => {
-          saveArchiveLocally();
+          const cur = appStore.current;
+          if (appStore.archive[cur.registerDate] || hasDailyActivity(cur)) saveArchiveLocally(true);
           writeLocalGDriveFile(false).catch(() => {});
           setUnlockedState(false);
           notify('Register locked', 'orange');
@@ -2891,20 +2841,20 @@
 
         document.getElementById('btn-link-local-gdrive')?.addEventListener('click', linkLocalGDriveFile);
         document.getElementById('btn-open-local-gdrive')?.addEventListener('click', openLocalGDriveFile);
+        document.getElementById('btn-reconnect-gdrive')?.addEventListener('click', reconnectPersistedGDrive);
 
         document.getElementById('btn-save-date-now')?.addEventListener('click', async () => {
-          saveArchiveLocally();
-          const savedLocalFile = await writeLocalGDriveFile(true);
-          if (!savedLocalFile) {
-            notify(`Saved ${fmtShortDate(appStore.current.registerDate)} in browser! Link a Local G-Drive File to auto-save to disk.`, 'emerald');
-          }
+          saveArchiveLocally(true);
+          const savedFile = await writeLocalGDriveFile(true);
+          if (!savedFile) notify(`Saved ${fmtShortDate(appStore.current.registerDate)} cleanly to Daily Auto-Save!`, 'emerald');
         });
 
         document.getElementById('btn-export-json')?.addEventListener('click', () => {
-          saveArchiveLocally();
-          const fname = `IOCL_DSR_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+          const cur = appStore.current;
+          if (appStore.archive[cur.registerDate] || hasDailyActivity(cur)) saveArchiveLocally(true);
+          const fname = `IOCL_DSR_Backup_${getLocalTodayIso()}.json`;
           triggerDownload(fname, JSON.stringify({ exportedAt: new Date().toISOString(), archive: appStore.archive }, null, 2), 'application/json;charset=utf-8');
-          notify('Exported all saved dates backup!', 'emerald');
+          notify(`Exported ${Object.keys(appStore.archive).length} saved date(s) backup!`, 'emerald');
         });
 
         document.getElementById('btn-import-json')?.addEventListener('click', () => {
@@ -2920,14 +2870,14 @@
               const parsed = JSON.parse(ev.target.result);
               const imported = parsed.archive || parsed;
               if (imported && typeof imported === 'object') {
-                appStore.archive = Object.assign({}, appStore.archive, imported);
+                Object.entries(imported).forEach(([dt, rec]) => {
+                  if (dt && rec && typeof rec === 'object') appStore.archive[dt] = normalizeRecord(rec, dt);
+                });
                 const curDt = appStore.current.registerDate;
-                if (appStore.archive[curDt]) {
-                  appStore.current = structuredClone(appStore.archive[curDt]);
-                }
-                saveArchiveLocally();
+                if (appStore.archive[curDt]) appStore.current = structuredClone(appStore.archive[curDt]);
+                saveArchiveLocally(true);
+                DailyDB.saveAll(appStore.archive);
                 hydrateAllInputs();
-                renderTimelineDates();
                 writeLocalGDriveFile(false);
                 notify(`Restored ${Object.keys(imported).length} date(s) from backup!`, 'emerald');
               }
@@ -2940,80 +2890,111 @@
         });
 
         document.getElementById('btn-top-save-html')?.addEventListener('click', () => {
-          triggerDownload('index.html', buildLockedExportHtml());
-          notify('Saved portable index.html!', 'emerald');
+          triggerDownload('index.html', buildCleanExportHtml());
+          notify('Downloaded clean GitHub-ready index.html!', 'emerald');
         });
 
-        // Date switching & CL -> Opening Rollover
         document.getElementById('reg-date-picker')?.addEventListener('change', e => {
-          const dt = e.target.value;
-          if (!dt) return;
-          saveArchiveLocally();
-          if (appStore.archive[dt]) {
-            appStore.current = structuredClone(appStore.archive[dt]);
-            hydrateAllInputs();
-            renderTimelineDates();
-            notify(`Loaded saved register for ${fmtShortDate(dt)}`, 'cyan');
-          } else {
-            const prevDt = shiftIsoDate(dt, -1);
-            const fresh = structuredClone(REGISTER_PRESETS['BLANK']);
-            fresh.registerDate = dt;
-            appStore.current = fresh;
-            if (rolloverClosingToOpening(appStore.archive[prevDt])) {
-              notify(`Opened ${fmtShortDate(dt)} with ${fmtShortDate(prevDt)} CL Balances!`, 'emerald');
-            } else {
-              notify(`Opened new register sheet for ${fmtShortDate(dt)}`, 'cyan');
-            }
-            hydrateAllInputs();
-            saveArchiveLocally();
-          }
+          if (e.target.value) openDateSheet(e.target.value, false);
+        });
+
+        document.getElementById('btn-go-today')?.addEventListener('click', () => {
+          openDateSheet(getLocalTodayIso(), false);
         });
 
         document.getElementById('btn-pull-prev-cl')?.addEventListener('click', () => {
-          const prevDt = shiftIsoDate(appStore.current.registerDate, -1);
-          if (rolloverClosingToOpening(appStore.archive[prevDt])) {
+          const prevDt = findPreviousSavedDate(appStore.current.registerDate);
+          if (prevDt && rolloverClosingToOpening(appStore.archive[prevDt])) {
             hydrateAllInputs();
             commitChange();
             notify(`Pulled Opening Balances from ${fmtShortDate(prevDt)} CL Totals!`, 'emerald');
           } else {
-            notify(`No saved sheet found for ${fmtShortDate(prevDt)}`, 'orange');
+            notify('No previous saved sheet found before this date.', 'orange');
           }
         });
 
         document.getElementById('btn-next-day-rollover')?.addEventListener('click', () => {
-          saveArchiveLocally();
+          saveArchiveLocally(true);
           const nextDt = shiftIsoDate(appStore.current.registerDate, 1);
           const prevSnap = structuredClone(appStore.current);
-          const nextRec = appStore.archive[nextDt] ? structuredClone(appStore.archive[nextDt]) : structuredClone(REGISTER_PRESETS['BLANK']);
+          const isBrandNew = !appStore.archive[nextDt];
+          const nextRec = isBrandNew ? createBlankRecord(nextDt) : structuredClone(appStore.archive[nextDt]);
           nextRec.registerDate = nextDt;
           appStore.current = nextRec;
-          rolloverClosingToOpening(prevSnap);
+          appStore.selectedMonth = getMonthKey(nextDt);
+          rolloverClosingToOpening(prevSnap, isBrandNew);
           hydrateAllInputs();
           commitChange();
-          notify(`Rolled CL Totals into ${fmtShortDate(nextDt)} Opening Balances!`, 'emerald');
+          notify(`Rolled CL Totals into ${fmtShortDate(nextDt)} Opening Balances & Saved!`, 'emerald');
         });
 
         document.getElementById('reg-preset-select')?.addEventListener('change', e => {
-          const p = REGISTER_PRESETS[e.target.value];
+          const key = e.target.value;
+          const p = key === 'BLANK' ? createBlankRecord(appStore.current.registerDate) : REGISTER_PRESETS[key];
           if (p) {
             appStore.current = structuredClone(p);
+            appStore.selectedMonth = getMonthKey(appStore.current.registerDate);
             hydrateAllInputs();
             commitChange();
-            notify(`Loaded preset: ${e.target.value}`, 'cyan');
+            notify(`Loaded preset: ${key}`, 'cyan');
+          }
+          e.target.value = '';
+        });
+
+        // Compact Tier 4 Month / Saved Date Selector events
+        document.getElementById('ui-saved-month-select')?.addEventListener('change', e => {
+          appStore.selectedMonth = e.target.value;
+          const allDesc = Object.keys(appStore.archive).filter(Boolean).sort().reverse();
+          const inMonth = appStore.selectedMonth === 'ALL'
+            ? allDesc
+            : allDesc.filter(dt => getMonthKey(dt) === appStore.selectedMonth);
+          if (inMonth.length && !inMonth.includes(appStore.current.registerDate)) {
+            openDateSheet(inMonth[0], false);
+          } else {
+            renderSavedDateControls();
           }
         });
 
-        document.getElementById('ui-saved-dates-list')?.addEventListener('click', e => {
-          const btn = e.target.closest('[data-pick-date]');
-          if (!btn) return;
-          const dt = btn.getAttribute('data-pick-date');
-          if (dt && appStore.archive[dt]) {
-            saveArchiveLocally();
-            appStore.current = structuredClone(appStore.archive[dt]);
-            hydrateAllInputs();
-            renderTimelineDates();
-            notify(`Switched to ${fmtShortDate(dt)}`, 'cyan');
-          }
+        document.getElementById('ui-saved-date-select')?.addEventListener('change', e => {
+          if (e.target.value) openDateSheet(e.target.value, false);
+        });
+
+        document.getElementById('btn-saved-prev')?.addEventListener('click', () => {
+          const prev = getAdjacentSavedDate(appStore.current.registerDate, -1);
+          if (prev) openDateSheet(prev, false);
+        });
+
+        document.getElementById('btn-saved-next')?.addEventListener('click', () => {
+          const next = getAdjacentSavedDate(appStore.current.registerDate, 1);
+          if (next) openDateSheet(next, false);
+        });
+
+        document.getElementById('btn-delete-saved-date')?.addEventListener('click', () => {
+          document.getElementById('btn-delete-saved-date')?.classList.add('hidden');
+          const box = document.getElementById('box-confirm-del-date');
+          const conf = document.getElementById('btn-confirm-del-date');
+          if (conf) conf.textContent = `Confirm Delete ${fmtShortDate(appStore.current.registerDate)}`;
+          box?.classList.remove('hidden');
+        });
+
+        document.getElementById('btn-cancel-del-date')?.addEventListener('click', () => {
+          renderSavedDateControls();
+        });
+
+        document.getElementById('btn-confirm-del-date')?.addEventListener('click', () => {
+          const dt = appStore.current.registerDate;
+          const keys = Object.keys(appStore.archive).sort();
+          if (keys.length <= 1) return;
+          delete appStore.archive[dt];
+          DailyDB.deleteSheet(dt);
+          const rem = Object.keys(appStore.archive).sort();
+          const fallback = rem[rem.length - 1];
+          appStore.current = structuredClone(appStore.archive[fallback]);
+          appStore.selectedMonth = getMonthKey(fallback);
+          saveArchiveLocally(false);
+          hydrateAllInputs();
+          writeLocalGDriveFile(false).catch(() => {});
+          notify(`Removed saved sheet ${fmtShortDate(dt)}.`, 'orange');
         });
 
         // Numeric static bindings
@@ -3083,9 +3064,8 @@
           commitChange();
         });
 
-        // Delegated list edits & deletions
         document.addEventListener('input', e => {
-          const arr = e.target.getAttribute('data-arr');
+          const arr = e.target.getAttribute && e.target.getAttribute('data-arr');
           if (!arr || !Array.isArray(appStore.current[arr])) return;
           const idx = parseInt(e.target.getAttribute('data-idx'), 10);
           const prop = e.target.getAttribute('data-prop');
@@ -3096,7 +3076,7 @@
 
         document.addEventListener('change', e => {
           if (e.target.tagName !== 'SELECT') return;
-          const arr = e.target.getAttribute('data-arr');
+          const arr = e.target.getAttribute && e.target.getAttribute('data-arr');
           if (!arr || !Array.isArray(appStore.current[arr])) return;
           const idx = parseInt(e.target.getAttribute('data-idx'), 10);
           const prop = e.target.getAttribute('data-prop');
@@ -3106,7 +3086,7 @@
         });
 
         document.addEventListener('click', e => {
-          const btn = e.target.closest('[data-rm-arr]');
+          const btn = e.target.closest && e.target.closest('[data-rm-arr]');
           if (!btn) return;
           const arr = btn.getAttribute('data-rm-arr');
           const idx = parseInt(btn.getAttribute('data-rm-idx'), 10);
@@ -3116,14 +3096,12 @@
           commitChange();
         });
 
-        // Responsive A4 Sheet scaling for Smartphones
         function fitA4SheetToScreen() {
           const paper = document.getElementById('a4-paper');
           const vp = document.getElementById('a4-scale-viewport');
           if (!paper || !vp) return;
           const availW = Math.max(280, window.innerWidth - 16);
-          const sheetW = 794; // 210mm in CSS px
-          const sheetH = 1123; // 297mm in CSS px
+          const sheetW = 794, sheetH = 1123;
           if (availW < sheetW) {
             const scale = availW / sheetW;
             paper.style.transformOrigin = 'top center';
@@ -3135,12 +3113,11 @@
             vp.style.height = '';
           }
         }
-
         window.addEventListener('resize', fitA4SheetToScreen);
 
-        // A4 Preview & Print
         document.getElementById('btn-open-a4-preview')?.addEventListener('click', () => {
-          commitChange();
+          const cur = appStore.current;
+          if (appStore.archive[cur.registerDate] || hasDailyActivity(cur)) saveArchiveLocally(true);
           const work = document.getElementById('workspace-root');
           const a4 = document.getElementById('a4-preview-root');
           if (work) { work.style.display = 'none'; work.classList.add('hidden'); }
@@ -3155,15 +3132,30 @@
           if (work) { work.style.display = 'block'; work.classList.remove('hidden'); }
         });
         document.getElementById('btn-print-direct')?.addEventListener('click', () => {
-          commitChange();
+          const cur = appStore.current;
+          if (appStore.archive[cur.registerDate] || hasDailyActivity(cur)) saveArchiveLocally(true);
           window.print();
         });
         document.getElementById('btn-print-from-a4')?.addEventListener('click', () => {
-          commitChange();
+          const cur = appStore.current;
+          if (appStore.archive[cur.registerDate] || hasDailyActivity(cur)) saveArchiveLocally(true);
           window.print();
         });
 
-        // Mouse specular highlight
+        // Flush daily data safely on tab hide or browser close only if dirty
+        const flushDaily = () => {
+          if (!hasPendingFlush) return;
+          const cur = appStore.current;
+          const shouldStore = Boolean(appStore.archive[cur.registerDate]) || hasDailyActivity(cur);
+          saveArchiveLocally(shouldStore);
+          hasPendingFlush = false;
+        };
+        window.addEventListener('pagehide', flushDaily);
+        window.addEventListener('beforeunload', flushDaily);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') flushDaily();
+        });
+
         document.addEventListener('mousemove', e => {
           document.querySelectorAll('.glass-surface').forEach(el => {
             const r = el.getBoundingClientRect();
@@ -3173,36 +3165,63 @@
         });
       }
 
-      function boot() {
-        // Force Cache Buster
+      async function boot() {
         localStorage.removeItem('iocl_dsr_v4_unlocked_state');
-
         setUnlockedState(false);
         wireEvents();
-        loadArchiveLocally();
-        hydrateAllInputs();
-        updateLocalGDriveUI();
-        
-        if (fbAuth) {
-          onAuthStateChanged(fbAuth, user => {
-            if (user && !user.isAnonymous) {
-              updateSignedInUserUI(user);
-            }
-          });
-          signInAnonymously(fbAuth).then(anon => {
-            if (anon && anon.user) {
-              loadFromCloudVault(anon.user.uid).catch(() => {});
-              attachCloudListener(anon.user.uid);
-            }
-          }).catch(() => {});
+
+        // 1. Load localStorage archive
+        try {
+          const rawArch = localStorage.getItem(KEYS.ARCHIVE);
+          if (rawArch) {
+            const parsed = JSON.parse(rawArch) || {};
+            Object.entries(parsed).forEach(([dt, rec]) => {
+              if (dt && rec && typeof rec === 'object') appStore.archive[dt] = normalizeRecord(rec, dt);
+            });
+          }
+          const rawAct = localStorage.getItem(KEYS.ACTIVE);
+          if (rawAct) appStore.current = normalizeRecord(JSON.parse(rawAct));
+        } catch (_) {}
+
+        // 2. Merge IndexedDB daily sheets (keeps newest copy per date)
+        const idbArch = await DailyDB.loadAllSheets();
+        Object.entries(idbArch).forEach(([dt, rec]) => {
+          const loc = appStore.archive[dt];
+          const idbTs = Date.parse(rec.updatedAt || '') || 0;
+          const locTs = loc ? (Date.parse(loc.updatedAt || '') || 0) : -1;
+          if (!loc || idbTs >= locTs) {
+            appStore.archive[dt] = normalizeRecord(rec, dt);
+          }
+        });
+
+        if (Object.keys(appStore.archive).length === 0) {
+          const seed = structuredClone(REGISTER_PRESETS['08-NOV']);
+          appStore.archive[seed.registerDate] = seed;
+          appStore.current = structuredClone(seed);
+        } else if (appStore.archive[appStore.current.registerDate]) {
+          appStore.current = structuredClone(appStore.archive[appStore.current.registerDate]);
         }
+
+        DailyDB.saveAll(appStore.archive);
+        appStore.selectedMonth = getMonthKey(appStore.current.registerDate);
+        hydrateAllInputs();
+
+        // 3. Restore previously linked Local G-Drive file handle if present
+        const savedHandle = await DailyDB.loadHandle();
+        if (savedHandle) {
+          try {
+            const perm = savedHandle.queryPermission ? await savedHandle.queryPermission({ mode: 'readwrite' }) : 'prompt';
+            if (perm === 'granted') localGDriveFileHandle = savedHandle;
+            else pendingReconnectHandle = savedHandle;
+          } catch (_) {
+            pendingReconnectHandle = savedHandle;
+          }
+        }
+        updateLocalGDriveUI();
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot);
-      } else {
-        boot();
-      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+      else boot();
     })();
   </script>
 </body>
