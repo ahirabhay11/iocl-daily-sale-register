@@ -1146,7 +1146,7 @@
               <div class="formula-banner px-3 py-2 flex items-center justify-between gap-2">
                 <div>
                   <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200">SBI Closing Balance (CL)</span>
-                  <span class="block text-[10px] text-slate-300/75">+ Add entries auto-minus from Cash Ledger</span>
+                  <span class="block text-[10px] text-slate-300/75">+ Add entries auto-minus from Today's Net Cash</span>
                 </div>
                 <span id="out-sbi-cl" class="mono-num text-sm font-extrabold text-blue-200">₹0.00</span>
               </div>
@@ -1212,7 +1212,7 @@
             <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-between gap-2">
               <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-200">Today's Net Cash (Cell C25)</span>
-                <span class="block text-[11px] text-emerald-100/75 mono-num">= E10 - C14 - TodayExp - CreditGiven</span>
+                <span class="block text-[11px] text-emerald-100/75 mono-num">= E10 - C14 - TodayExp - CreditGiven - SBI</span>
               </div>
               <span id="out-c25-cash" class="mono-num text-base sm:text-lg font-extrabold text-emerald-300">₹0.00</span>
             </div>
@@ -1242,20 +1242,12 @@
                 <tbody id="list-cash-outflows" class="divide-y divide-white/[0.07] text-sm"></tbody>
               </table>
             </div>
-
-            <div id="row-cash-sbi-deduct" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/10 border border-rose-400/25 flex items-center justify-between gap-2 text-xs">
-              <div>
-                <span class="font-semibold text-rose-200">Less: SBI A/c Entries (Auto)</span>
-                <span class="block text-[11px] text-slate-400">Linked automatically to SBI + Add entries</span>
-              </div>
-              <span id="out-cash-sbi-deduct" class="mono-num text-sm font-bold text-rose-300">- ₹0.00</span>
-            </div>
           </div>
 
           <div class="closing-banner px-4 py-3 flex items-center justify-between">
             <div>
               <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">Cash CL Total (Cell C30)</span>
-              <span class="block text-[11px] text-orange-200/80">= Total Cash Available - Outflows - SBI Entries</span>
+              <span class="block text-[11px] text-orange-200/80">= Total Cash Available - Cash Outflows</span>
             </div>
             <span id="out-c30-cl" class="mono-num text-lg sm:text-xl font-extrabold text-emerald-300">₹0.00</span>
           </div>
@@ -2084,11 +2076,11 @@
           ? (rec.creditParties || []).reduce((s, cp) => s + toNum(cp.amount), 0)
           : toNum(rec.creditGivenToday);
 
-        const netCashC25 = grossSaleE10 - digitalC14 - todayExpF29 - creditTodayC38;
+        const netCashC25 = grossSaleE10 - digitalC14 - todayExpF29 - creditTodayC38 - sbiDepositTotal;
         const openCash = toNum(rec.openingCash);
         const availCashC27 = netCashC25 + openCash;
         const cashOutTotal = (rec.cashOutflows || []).reduce((s, co) => s + toNum(co.amount), 0);
-        const cashClC30 = availCashC27 - cashOutTotal - sbiDepositTotal;
+        const cashClC30 = availCashC27 - cashOutTotal;
 
         const openCredit = toNum(rec.openingCredit);
         const creditC40 = creditTodayC38 + openCredit;
@@ -2682,10 +2674,6 @@
         document.getElementById('out-iocl-cl').textContent = fmtINR(c.ioclCl);
         document.getElementById('out-c25-cash').textContent = fmtINR(c.netCashC25);
         document.getElementById('out-c27-avail').textContent = fmtINR(c.availCashC27);
-        const sbiDeductRow = document.getElementById('row-cash-sbi-deduct');
-        const sbiDeductVal = document.getElementById('out-cash-sbi-deduct');
-        if (sbiDeductRow) sbiDeductRow.classList.toggle('hidden', c.sbiDepositTotal <= 0);
-        if (sbiDeductVal) sbiDeductVal.textContent = '- ' + fmtINR(c.sbiDepositTotal);
         document.getElementById('out-c30-cl').textContent = fmtINR(c.cashClC30);
         document.getElementById('out-f29-exp').textContent = fmtINR(c.todayExpF29);
         document.getElementById('out-f31-cl').textContent = fmtINR(c.expClF31);
@@ -2764,11 +2752,6 @@
         `;
         (rec.cashOutflows || []).forEach(co => {
           cashHtml += `<tr><td>(-) ${esc(co.label || 'Cash Outflow')}</td><td class="a4-right-num">${fmtNum(co.amount, 2)}</td></tr>`;
-        });
-        (rec.sbiTransactions || []).forEach(tx => {
-          if (tx.type === 'credit' && toNum(tx.amount) !== 0) {
-            cashHtml += `<tr><td>(-) SBI: ${esc(tx.label || 'A/c Entry')}</td><td class="a4-right-num">${fmtNum(tx.amount, 2)}</td></tr>`;
-          }
         });
         document.getElementById('p-tbody-cash').innerHTML = cashHtml;
         document.getElementById('p-total-c30').textContent = fmtINR(c.cashClC30);
