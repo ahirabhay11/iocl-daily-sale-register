@@ -650,7 +650,7 @@
       .a4-glass-sheet { width: 210mm !important; height: 297mm !important; margin: 0 !important; box-shadow: none !important; border: none !important; }
     }
   </style>
-<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
   <div id="app-container" style="display: flex; flex-direction: column; min-height: 100vh;">
     <!-- Liquid Fluid Animated Background -->
@@ -1070,6 +1070,20 @@
               <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
                 <label for="inp-paytm" class="block text-xs font-semibold text-sky-200 mb-1">Paytm / Card Collection (C13)</label>
                 <input id="inp-paytm" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full px-3 py-2 text-sm font-bold">
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <input id="inp-card1-label" type="text" aria-label="Card 1 Name" placeholder="Card 1" value="Card 1" class="w-full bg-transparent text-xs font-semibold text-sky-200 placeholder-sky-200/50 border-b border-dashed border-sky-300/35 hover:border-sky-300/65 focus:border-sky-300 focus:outline-none pb-0.5 transition-colors">
+                  <span class="text-[10px] text-sky-300/60 select-none shrink-0" title="Click name to edit">✎</span>
+                </div>
+                <input id="inp-card1" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full px-3 py-2 text-sm font-bold">
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <input id="inp-card2-label" type="text" aria-label="Card 2 Name" placeholder="Card 2" value="Card 2" class="w-full bg-transparent text-xs font-semibold text-sky-200 placeholder-sky-200/50 border-b border-dashed border-sky-300/35 hover:border-sky-300/65 focus:border-sky-300 focus:outline-none pb-0.5 transition-colors">
+                  <span class="text-[10px] text-sky-300/60 select-none shrink-0" title="Click name to edit">✎</span>
+                </div>
+                <input id="inp-card2" type="number" inputmode="decimal" step="0.01" class="glass-field glass-field-num w-full px-3 py-2 text-sm font-bold">
               </div>
             </div>
 
@@ -1927,7 +1941,7 @@
           registerDate: dt || getLocalTodayIso(),
           msQty: 0, msRate: 112.50, hsdQty: 0, hsdRate: 99.09,
           oilSale: 0, recoveryInflow: 0, syncRecovery: true, extraInflows: [],
-          phonePe: 0, paytm: 0, acOpening: 0, bankTransactions: [],
+          phonePe: 0, paytm: 0, card1: 0, card1Label: 'Card 1', card2: 0, card2Label: 'Card 2', acOpening: 0, bankTransactions: [],
           sbiBalance: 0, sbiTransactions: [],
           ioclOpening: 0, ioclCredits: 0, ioclDebits: 0, ioclTransactions: [],
           openingCash: 0, cashOutflows: [], openingExpense: 0, expenses: [],
@@ -1945,7 +1959,7 @@
           registerDate: '2026-11-08',
           msQty: 4034, msRate: 112.50, hsdQty: 762, hsdRate: 99.09,
           oilSale: 0, recoveryInflow: 0, syncRecovery: false, extraInflows: [],
-          phonePe: 112776, paytm: 116509, acOpening: 124236, bankTransactions: [],
+          phonePe: 112776, paytm: 116509, card1: 0, card1Label: 'Card 1', card2: 0, card2Label: 'Card 2', acOpening: 124236, bankTransactions: [],
           sbiBalance: 5765, sbiTransactions: [],
           ioclOpening: -1212245, ioclCredits: 0, ioclDebits: 0, ioclTransactions: [],
           openingCash: 87418.93, cashOutflows: [], openingExpense: 360458,
@@ -1970,6 +1984,8 @@
         if (!raw || typeof raw !== 'object') return base;
         return Object.assign(base, raw, {
           registerDate: raw.registerDate || base.registerDate,
+          card1Label: typeof raw.card1Label === 'string' ? raw.card1Label : base.card1Label,
+          card2Label: typeof raw.card2Label === 'string' ? raw.card2Label : base.card2Label,
           extraInflows: Array.isArray(raw.extraInflows) ? raw.extraInflows : [],
           bankTransactions: Array.isArray(raw.bankTransactions) ? raw.bankTransactions : [],
           sbiTransactions: Array.isArray(raw.sbiTransactions) ? raw.sbiTransactions : [],
@@ -2040,7 +2056,9 @@
 
         const phonePe = toNum(rec.phonePe);
         const paytm = toNum(rec.paytm);
-        const digitalC14 = phonePe + paytm;
+        const card1 = toNum(rec.card1);
+        const card2 = toNum(rec.card2);
+        const digitalC14 = phonePe + paytm + card1 + card2;
         const acOpen = toNum(rec.acOpening);
         const bankNet = (rec.bankTransactions || []).reduce((s, tx) => {
           const amt = toNum(tx.amount);
@@ -2094,7 +2112,7 @@
         return {
           msAmt, hsdAmt, fuelLiters, fuelAmt, oilSale,
           partyRecTotal, recInflow, extraInflowTotal, grossSaleE10,
-          phonePe, paytm, digitalC14, acOpen, bankNet, acCl,
+          phonePe, paytm, card1, card2, digitalC14, acOpen, bankNet, acCl,
           sbiBal, sbiNet, sbiDepositTotal, sbiCl, ioclOpen, ioclCred, ioclDeb, ioclTxNet, ioclCl,
           todayExpF29, openExp, expClF31,
           creditTodayC38, netCashC25, openCash, availCashC27, cashOutTotal, cashClC30,
@@ -2108,6 +2126,7 @@
         if (
           toNum(rec.msQty) || toNum(rec.hsdQty) || toNum(rec.oilSale) ||
           toNum(rec.recoveryInflow) || toNum(rec.phonePe) || toNum(rec.paytm) ||
+          toNum(rec.card1) || toNum(rec.card2) ||
           toNum(rec.ioclCredits) || toNum(rec.ioclDebits) || toNum(rec.creditGivenToday)
         ) return true;
         const anyItem = arr => Array.isArray(arr) && arr.some(x => toNum(x.amount) || (x.label || x.party || '').trim());
@@ -2154,6 +2173,12 @@
         if (carryRates) {
           if (toNum(prevRecord.msRate) > 0) next.msRate = toNum(prevRecord.msRate);
           if (toNum(prevRecord.hsdRate) > 0) next.hsdRate = toNum(prevRecord.hsdRate);
+          if (typeof prevRecord.card1Label === 'string' && prevRecord.card1Label.trim()) {
+            next.card1Label = prevRecord.card1Label;
+          }
+          if (typeof prevRecord.card2Label === 'string' && prevRecord.card2Label.trim()) {
+            next.card2Label = prevRecord.card2Label;
+          }
         }
         return next;
       }
@@ -2720,6 +2745,8 @@
         let acHtml = `
           <tr><td>Phone Pe Collection</td><td class="a4-right-num">${fmtNum(c.phonePe, 2)}</td></tr>
           <tr><td>Paytm / Card Collection</td><td class="a4-right-num">${fmtNum(c.paytm, 2)}</td></tr>
+          <tr><td>${esc((rec.card1Label || '').trim() || 'Card 1')}</td><td class="a4-right-num">${fmtNum(c.card1, 2)}</td></tr>
+          <tr><td>${esc((rec.card2Label || '').trim() || 'Card 2')}</td><td class="a4-right-num">${fmtNum(c.card2, 2)}</td></tr>
           <tr class="subtotal-line"><td>Digital / Card Total</td><td class="a4-right-num">${fmtNum(c.digitalC14, 2)}</td></tr>
           <tr><td>A/c Opening Balance</td><td class="a4-right-num">${fmtNum(c.acOpen, 2)}</td></tr>
         `;
@@ -2810,6 +2837,10 @@
         document.getElementById('chk-sync-recovery').checked = !!r.syncRecovery;
         document.getElementById('inp-phonepe').value = r.phonePe || '';
         document.getElementById('inp-paytm').value = r.paytm || '';
+        document.getElementById('inp-card1-label').value = typeof r.card1Label === 'string' ? r.card1Label : 'Card 1';
+        document.getElementById('inp-card2-label').value = typeof r.card2Label === 'string' ? r.card2Label : 'Card 2';
+        document.getElementById('inp-card1').value = r.card1 || '';
+        document.getElementById('inp-card2').value = r.card2 || '';
         document.getElementById('inp-ac-open').value = r.acOpening || '';
         document.getElementById('inp-sbi-bal').value = r.sbiBalance || '';
         document.getElementById('inp-iocl-open').value = r.ioclOpening || '';
@@ -3148,7 +3179,7 @@
           ['inp-ms-qty', 'msQty'], ['inp-ms-rate', 'msRate'],
           ['inp-hsd-qty', 'hsdQty'], ['inp-hsd-rate', 'hsdRate'],
           ['inp-oil-sale', 'oilSale'], ['inp-recovery-inflow', 'recoveryInflow'],
-          ['inp-phonepe', 'phonePe'], ['inp-paytm', 'paytm'], ['inp-ac-open', 'acOpening'],
+          ['inp-phonepe', 'phonePe'], ['inp-paytm', 'paytm'], ['inp-card1', 'card1'], ['inp-card2', 'card2'], ['inp-ac-open', 'acOpening'],
           ['inp-sbi-bal', 'sbiBalance'], ['inp-iocl-open', 'ioclOpening'],
           ['inp-iocl-cred', 'ioclCredits'], ['inp-iocl-deb', 'ioclDebits'],
           ['inp-open-cash', 'openingCash'], ['inp-open-exp', 'openingExpense'],
@@ -3158,6 +3189,13 @@
         numMap.forEach(([id, prop]) => {
           document.getElementById(id)?.addEventListener('input', e => {
             appStore.current[prop] = toNum(e.target.value);
+            commitChange();
+          });
+        });
+
+        [['inp-card1-label', 'card1Label'], ['inp-card2-label', 'card2Label']].forEach(([id, prop]) => {
+          document.getElementById(id)?.addEventListener('input', e => {
+            appStore.current[prop] = e.target.value;
             commitChange();
           });
         });
